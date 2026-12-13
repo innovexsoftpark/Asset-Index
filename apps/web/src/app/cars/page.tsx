@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CarSearch } from "@/components/CarSearch";
 import { JsonLd } from "@/components/JsonLd";
@@ -138,8 +139,21 @@ export default async function CarsPage() {
         }}
       />
 
-      <section className="bg-brand text-on-brand">
-        <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      {/* Owner's banner (2096x512), shown whole - never cropped. It sits at the
+          bottom, full width; the space above it is filled with the banner's own top row (hero-top.png, stretched), so there is no seam.
+          Phones: text first, banner below. md+: text over the empty left side. */}
+      <section className="relative overflow-hidden bg-[#0a5842] bg-[url(/cars/hero-top.png)] bg-[length:100%_100%] bg-no-repeat pb-[24.43vw] text-white md:min-h-[24.43vw] md:pb-0">
+        <Image
+          src="/cars/hero.jpg"
+          alt=""
+          width={2096}
+          height={512}
+          priority
+          quality={90}
+          sizes="100vw"
+          className="pointer-events-none absolute bottom-0 left-0 h-auto w-full select-none"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 pt-10 pb-6 md:py-12 lg:py-14 [&>*]:md:max-w-[50%] [&>*]:lg:max-w-[52%]">
           <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-balance md:text-4xl">
             Buy and sell cars in Bangladesh
           </h1>
@@ -147,7 +161,7 @@ export default async function CarsPage() {
             New, reconditioned and used cars for sale from sellers across the
             country. Find one that fits your budget, or post your own car.
           </p>
-          <div className="mt-6 max-w-3xl">
+          <div className="mt-6">
             <CarSearch />
           </div>
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Popular searches">
@@ -155,7 +169,7 @@ export default async function CarsPage() {
               <li key={c.label}>
                 <Link
                   href={c.href}
-                  className="inline-flex h-8 items-center rounded-full border border-on-brand/40 px-3 text-sm hover:bg-on-brand hover:text-brand"
+                  className="inline-flex h-8 items-center rounded-full border border-white/50 bg-black/10 px-3 text-sm hover:bg-white hover:text-brand"
                 >
                   {c.label}
                 </Link>
