@@ -264,9 +264,4 @@ class CrmController extends Controller
             ->whereNotNull('follow_up_at')
             ->where('follow_up_at', '<=', now()->endOfDay());
     }
-
-    private function authorizeAdmin(Request $request): void
-    {
-        abort_unless($request->user()?->isAdmin(), 403, 'Only admins can open the CRM.');
-    }
 }

@@ -21,6 +21,8 @@ export interface PropertyDetails {
 }
 
 export interface CarDetails {
+  car_make_id?: number;
+  car_model_id?: number | null;
   make: string;
   model: string;
   year: number;
@@ -44,6 +46,28 @@ export interface Listing {
   published_at: string | null;
   property: PropertyDetails | null;
   car: CarDetails | null;
+  /** First (cover) photo, or null when the listing has no photos yet. */
+  cover_url?: string | null;
+  media?: ListingPhoto[];
+  /** Only sent to the owner and to admins. */
+  status?: ListingStatus;
+  rejection_reason?: string | null;
+  seller?: { name: string; email: string; phone: string | null };
+  open_reports?: number;
+}
+
+export type ListingStatus =
+  | "draft"
+  | "pending"
+  | "published"
+  | "rejected"
+  | "sold"
+  | "expired";
+
+export interface ListingPhoto {
+  id: number;
+  url: string;
+  is_cover: boolean;
 }
 
 interface Paginated<T> {

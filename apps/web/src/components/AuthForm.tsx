@@ -104,8 +104,14 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         </p>
         <div className="flex flex-wrap gap-3">
           <Link
-            href="/post-property"
+            href="/account"
             className="rounded-lg bg-brand px-5 py-2.5 font-semibold text-on-brand"
+          >
+            My account
+          </Link>
+          <Link
+            href="/post-property"
+            className="rounded-lg border border-line bg-surface px-5 py-2.5 font-semibold"
           >
             Post your property or car
           </Link>

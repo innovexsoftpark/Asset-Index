@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { FavoriteButton } from "@/components/FavoriteButton";
 import { JsonLd } from "@/components/JsonLd";
+import { ListingGallery } from "@/components/ListingGallery";
 import { ListingContactForm } from "@/components/ListingContactForm";
+import { ReportListing } from "@/components/ReportListing";
 import { ShareListing } from "@/components/ShareListing";
 import { formatBDT, getListing, type Listing } from "@/lib/api";
 import { SITE_URL } from "@/lib/site";
@@ -68,12 +71,14 @@ export default async function ListingPage({ params }: Props) {
           </span>
         )}
       </p>
-      <div className="mt-4">
+      <div className="mt-4 flex flex-wrap items-start gap-3">
+        <FavoriteButton slug={listing.slug} />
         <ShareListing
           url={`${SITE_URL}/listing/${listing.slug}`}
           title={listing.title}
         />
       </div>
+      <ListingGallery photos={listing.media ?? []} title={listing.title} />
       <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {facts.map(([k, v]) => (
           <div key={k} className="rounded-lg border border-line bg-surface p-3">
@@ -98,6 +103,7 @@ export default async function ListingPage({ params }: Props) {
         </p>
         <ListingContactForm slug={listing.slug} isCar={!!listing.car} />
       </section>
+      <ReportListing slug={listing.slug} />
       <JsonLd data={listingSchema(listing)} />
     </article>
   );
@@ -130,6 +136,7 @@ function listingSchema(l: Listing) {
       name: l.title,
       description: l.description,
       url,
+      ...(l.media?.length ? { image: l.media.map((m) => m.url) } : {}),
       brand: { "@type": "Brand", name: l.car.make },
       model: l.car.model,
       vehicleModelDate: String(l.car.year),
@@ -155,6 +162,7 @@ function listingSchema(l: Listing) {
     name: l.title,
     description: l.description,
     url,
+    ...(l.media?.length ? { image: l.media.map((m) => m.url) } : {}),
     ...(l.published_at ? { datePosted: l.published_at } : {}),
     ...(l.location
       ? { contentLocation: { "@type": "Place", name: l.location.name } }

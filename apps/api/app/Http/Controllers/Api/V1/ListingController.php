@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreListingRequest;
+use App\Http\Requests\UpdateListingRequest;
 use App\Http\Resources\ListingResource;
 use App\Models\CarMake;
 use App\Models\Listing;
 use App\Models\Location;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +19,7 @@ use Illuminate\Validation\Rule;
 
 class ListingController extends Controller
 {
-    private const WITH = ['location', 'property', 'car.make', 'car.model'];
+    private const WITH = ['location', 'property', 'car.make', 'car.model', 'media'];
 
     /** Public search over published listings. */
     public function index(Request $request): AnonymousResourceCollection
@@ -91,7 +93,7 @@ class ListingController extends Controller
 
     public function show(string $slug): ListingResource
     {
-        $listing = Listing::published()->where('slug', $slug)->with([...self::WITH, 'media'])->firstOrFail();
+        $listing = Listing::published()->where('slug', $slug)->with(self::WITH)->firstOrFail();
         $listing->increment('views');
 
         return new ListingResource($listing);
@@ -100,9 +102,66 @@ class ListingController extends Controller
     /** The signed-in user's own listings, in every status. */
     public function mine(Request $request): AnonymousResourceCollection
     {
-        $listings = $request->user()->listings()->with(self::WITH)->latest()->paginate(20);
+        $f = $request->validate(['status' => ['nullable', Rule::in([
+            Listing::STATUS_PENDING, Listing::STATUS_PUBLISHED, Listing::STATUS_REJECTED, Listing::STATUS_SOLD,
+        ])]]);
+
+        $listings = $request->user()->listings()->with(self::WITH)
+            ->when($f['status'] ?? null, fn ($q, $status) => $q->where('status', $status))
+            ->latest()->paginate(20)->withQueryString();
 
         return ListingResource::collection($listings);
+    }
+
+    /** One of the signed-in user's own listings, in any status (for the edit page). */
+    public function mineShow(Request $request, string $slug): ListingResource
+    {
+        return new ListingResource($request->user()->listings()->where('slug', $slug)->with(self::WITH)->firstOrFail());
+    }
+
+    /**
+     * The owner edits a listing. A sold listing stays as it is; any other edit goes back
+     * to moderation (pending), so a checked listing cannot be changed behind the moderators.
+     */
+    public function update(UpdateListingRequest $request, string $slug): ListingResource
+    {
+        $listing = $request->listing;
+        abort_if($listing->status === Listing::STATUS_SOLD, 422, 'A sold listing can no longer be edited.');
+        $data = $request->validated();
+
+        DB::transaction(function () use ($listing, $data) {
+            $listing->update([
+                ...collect($data)->only(['purpose', 'title', 'description', 'price', 'price_negotiable', 'location_id', 'address', 'latitude', 'longitude'])->all(),
+                'status' => Listing::STATUS_PENDING,
+                'rejection_reason' => null,
+            ]);
+
+            if ($listing->vertical === Listing::VERTICAL_PROPERTY) {
+                $listing->property()->updateOrCreate([], $data['property']);
+            } else {
+                $listing->car()->updateOrCreate([], $data['car']);
+            }
+        });
+
+        return new ListingResource($listing->fresh(self::WITH));
+    }
+
+    /** The owner marks a live listing as sold (or rented): it leaves search but stays in their list. */
+    public function markSold(Request $request, string $slug): ListingResource
+    {
+        $listing = $request->user()->listings()->where('slug', $slug)->firstOrFail();
+        abort_unless($listing->status === Listing::STATUS_PUBLISHED, 422, 'Only a live listing can be marked as sold.');
+        $listing->update(['status' => Listing::STATUS_SOLD]);
+
+        return new ListingResource($listing->load(self::WITH));
+    }
+
+    /** The owner deletes a listing. It is soft-deleted, so the record stays for the admins. */
+    public function destroy(Request $request, string $slug): JsonResponse
+    {
+        $request->user()->listings()->where('slug', $slug)->firstOrFail()->delete();
+
+        return response()->json(['message' => 'Listing deleted.']);
     }
 
     /** New listings wait for moderation (status pending) before they appear in search. */

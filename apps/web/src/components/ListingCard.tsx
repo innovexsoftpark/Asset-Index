@@ -30,9 +30,20 @@ export function ListingCard({ listing }: { listing: Listing }) {
       href={`/listing/${listing.slug}`}
       className="group flex flex-col rounded-xl border border-line bg-surface p-4 transition hover:border-brand hover:shadow-sm"
     >
-      <div className="mb-3 flex aspect-[4/3] items-center justify-center rounded-lg bg-muted text-sm text-subtle">
-        No photo yet
-      </div>
+      {listing.cover_url ? (
+        // Shown whole (object-contain), never cropped.
+        // eslint-disable-next-line @next/next/no-img-element -- photos come from the API's storage host
+        <img
+          src={listing.cover_url}
+          alt=""
+          loading="lazy"
+          className="mb-3 aspect-[4/3] w-full rounded-lg bg-muted object-contain"
+        />
+      ) : (
+        <div className="mb-3 flex aspect-[4/3] items-center justify-center rounded-lg bg-muted text-sm text-subtle">
+          No photo yet
+        </div>
+      )}
       <span className="text-xs font-medium uppercase tracking-wide text-brand">
         {listing.vertical === "car"
           ? "Car for sale"
