@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { CrmPipeline } from "@/components/CrmPipeline";
 import { asErrors, sendJSON } from "@/lib/forms";
+import { usePermissions } from "@/lib/permissions";
 import { sessionSnapshot, subscribeSession } from "@/lib/session";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
@@ -95,7 +96,9 @@ export function CrmDashboard() {
     ? (JSON.parse(raw) as { token: string; user: { role?: string } })
     : null;
   const token = session?.token;
-  const isAdmin = session?.user.role === "admin";
+  const access = usePermissions(token);
+  // Admins, and staff whose role includes "crm.view".
+  const isAdmin = session?.user.role === "admin" || access.can("crm.view");
 
   const [summary, setSummary] = useState<Summary | null>(null);
   const [kind, setKind] = useState<Kind>("leads");
@@ -125,6 +128,14 @@ export function CrmDashboard() {
     };
   }, [token, isAdmin, kind, filter, version]);
 
+  if (session && !access.loaded) {
+    return (
+      <p className="mx-auto max-w-xl px-4 py-16 text-center text-subtle">
+        Loading…
+      </p>
+    );
+  }
+
   if (!session || !isAdmin) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
@@ -134,7 +145,7 @@ export function CrmDashboard() {
           <Link href="/login" className="text-brand underline">
             log in
           </Link>{" "}
-          with an admin account.
+          with a staff account that can see leads.
         </p>
       </div>
     );
@@ -166,6 +177,16 @@ export function CrmDashboard() {
           <p className="mt-1 text-sm text-subtle">
             Every enquiry from the site, from first message to closed deal.
           </p>
+          {(access.can("branches.view") ||
+            access.can("staff.view") ||
+            access.can("audit.view")) && (
+            <Link
+              href="/dashboard/organisation"
+              className="mt-2 inline-block text-sm font-medium text-brand underline"
+            >
+              Branches, staff and roles
+            </Link>
+          )}
         </div>
         <div
           role="tablist"
