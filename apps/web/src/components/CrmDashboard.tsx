@@ -187,6 +187,14 @@ export function CrmDashboard() {
               Branches, staff and roles
             </Link>
           )}
+          {access.can("sms.view") && (
+            <Link
+              href="/dashboard/sms"
+              className="mt-2 ml-4 inline-block text-sm font-medium text-brand underline"
+            >
+              Bulk SMS
+            </Link>
+          )}
         </div>
         <div
           role="tablist"

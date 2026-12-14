@@ -35,7 +35,7 @@ class RbacTest extends TestCase
     {
         $this->seed(RolesAndPermissionsSeeder::class);
 
-        $this->assertSame(6, Role::count());
+        $this->assertSame(10, Role::count());
         $this->assertTrue(Role::where('key', 'super-admin')->value('all_permissions'));
         $this->assertEqualsCanonicalizing(
             ['listings.view', 'crm.view', 'crm.manage'],

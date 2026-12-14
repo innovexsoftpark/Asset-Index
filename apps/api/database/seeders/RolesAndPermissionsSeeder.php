@@ -15,8 +15,12 @@ class RolesAndPermissionsSeeder extends Seeder
 {
     public function run(): void
     {
+        $added = [];
         foreach (config('permissions.permissions') as $key => [$group, $label]) {
-            Permission::updateOrCreate(['key' => $key], ['group' => $group, 'label' => $label]);
+            $permission = Permission::updateOrCreate(['key' => $key], ['group' => $group, 'label' => $label]);
+            if ($permission->wasRecentlyCreated) {
+                $added[] = $key;
+            }
         }
 
         foreach (config('permissions.roles') as $key => [$name, $description, $permissions]) {
@@ -24,6 +28,11 @@ class RolesAndPermissionsSeeder extends Seeder
             $role = Role::firstOrCreate(['key' => $key], ['name' => $name, 'description' => $description, 'all_permissions' => $all]);
             if (! $all && $role->wasRecentlyCreated) {
                 $role->permissions()->sync(Permission::whereIn('key', $permissions)->pluck('id'));
+            } elseif (! $all) {
+                // A role that already existed gets only the permissions that are
+                // new in this run, so edits an admin made by hand are kept.
+                $new = array_intersect($permissions, $added);
+                $role->permissions()->syncWithoutDetaching(Permission::whereIn('key', $new)->pluck('id'));
             }
         }
     }
