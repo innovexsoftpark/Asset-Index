@@ -203,9 +203,9 @@ export default function ServicesPage() {
       <div className="w-full bg-surface">
         <Image
           src="/services/hero.jpg"
-          alt="Asset Index staff helping customers with flats, cars, prices and paperwork in an office"
-          width={2752}
-          height={1157}
+          alt="Asset Index advisers at the office desk helping a family plan a property purchase while another buyer checks listings on a tablet"
+          width={2688}
+          height={1512}
           quality={90}
           priority
           sizes="100vw"
