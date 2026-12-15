@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AccountLink } from "./AccountLink";
 import { MobileMenu, type NavLink } from "./MobileMenu";
 
 // Sub menu under "Buy". "Buy" itself opens the full sale search and "Rent"
@@ -38,7 +39,8 @@ const NAV: NavLink[] = [
 // The phone menu has room for the pages the desktop bar leaves out.
 const MOBILE_NAV: NavLink[] = [
   ...NAV,
-  { href: "/valuation", label: "Price check" },
+  { href: "/valuation-tool", label: "Valuation Tool" },
+  { href: "/account", label: "My account" },
   { href: "/login", label: "Sign in" },
   { href: "/register", label: "Register" },
 ];
@@ -114,12 +116,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Link
-            href="/login"
-            className="hidden whitespace-nowrap px-2 py-2.5 text-sm font-semibold hover:text-brand sm:block"
-          >
-            Sign in
-          </Link>
+          <AccountLink />
           <Link
             href="/post-property"
             className="whitespace-nowrap rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand"

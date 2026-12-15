@@ -26,10 +26,14 @@ class User extends Authenticatable
 
     public const ROLE_ADMIN = 'admin';
 
+    public const ROLES = [self::ROLE_BUYER, self::ROLE_SELLER, self::ROLE_AGENT, self::ROLE_ADMIN];
+
+    public const STATUSES = ['active', 'suspended'];
+
     /** Roles a person may choose for themselves at sign-up. */
     public const SELF_SERVICE_ROLES = [self::ROLE_BUYER, self::ROLE_SELLER, self::ROLE_AGENT];
 
-    protected $fillable = ['name', 'email', 'password', 'phone', 'role', 'branch_id', 'department_id'];
+    protected $fillable = ['name', 'email', 'password', 'phone', 'role', 'status', 'branch_id', 'department_id'];
 
     /** Permission keys, loaded once per request. */
     private ?array $permissionKeys = null;
@@ -47,6 +51,17 @@ class User extends Authenticatable
     public function listings(): HasMany
     {
         return $this->hasMany(Listing::class);
+    }
+
+    /** Listings this user saved with the heart button. */
+    public function favorites(): BelongsToMany
+    {
+        return $this->belongsToMany(Listing::class, 'favorites')->withTimestamps();
+    }
+
+    public function savedSearches(): HasMany
+    {
+        return $this->hasMany(SavedSearch::class);
     }
 
     public function agencies(): BelongsToMany

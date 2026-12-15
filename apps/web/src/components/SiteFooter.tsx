@@ -38,7 +38,7 @@ const COLUMNS = [
   {
     title: "Tools and guides",
     links: [
-      { href: "/valuation", label: "Price check" },
+      { href: "/valuation-tool", label: "Valuation Tool" },
       { href: "/home-loan", label: "Home loan calculator" },
       { href: "/real-estate-solutions", label: "Buy, sell and rent guide" },
       { href: "/news", label: "Buying and renting guides" },

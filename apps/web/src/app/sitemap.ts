@@ -9,7 +9,7 @@ export const revalidate = 3600;
 
 const PAGES: [string, number][] = [
   ["/", 1],
-  ["/valuation", 0.6],
+  ["/valuation-tool", 0.6],
   ["/home-loan", 0.6],
   ["/real-estate-solutions", 0.6],
   ["/news", 0.6],

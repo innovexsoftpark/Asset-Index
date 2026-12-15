@@ -56,7 +56,7 @@ const TOOLS = [
     body: "Work out your monthly instalment, see which banks offer home loans and ask us for a free call.",
   },
   {
-    href: "/valuation",
+    href: "/valuation-tool",
     title: "Price check",
     body: "Get a rough idea of what a flat or plot is worth before you make or accept an offer.",
   },
@@ -270,6 +270,45 @@ export default function AboutPage() {
               className="mt-1 break-all font-semibold text-brand"
             >
               info.assetindex@gmail.com
+            </a>
+          </div>
+          <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
+            <span className="text-xs font-medium uppercase tracking-wide text-subtle">
+              LinkedIn
+            </span>
+            <a
+              href="https://www.linkedin.com/in/asset-index-6a4148453/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 font-semibold text-brand"
+            >
+              Follow Asset Index
+            </a>
+          </div>
+          <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
+            <span className="text-xs font-medium uppercase tracking-wide text-subtle">
+              Facebook
+            </span>
+            <a
+              href="https://www.facebook.com/assetindexbd"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 font-semibold text-brand"
+            >
+              facebook.com/assetindexbd
+            </a>
+          </div>
+          <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
+            <span className="text-xs font-medium uppercase tracking-wide text-subtle">
+              YouTube
+            </span>
+            <a
+              href="https://www.youtube.com/@assetindex-g6r"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 font-semibold text-brand"
+            >
+              Watch on YouTube
             </a>
           </div>
         </div>

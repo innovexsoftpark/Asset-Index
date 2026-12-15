@@ -11,8 +11,8 @@ import {
 } from "@/lib/api";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/valuation" },
-  title: "Property price estimate",
+  alternates: { canonical: "/valuation-tool" },
+  title: "Valuation Tool",
   description:
     "Get a free, instant price range for a flat, house, plot or commercial space in Bangladesh, based on the asking prices of similar listings on Asset Index.",
 };
@@ -34,7 +34,7 @@ const UNITS = [
 ];
 
 const EXAMPLE =
-  "/valuation?purpose=sale&type=flat&location=dhaka-mirpur&size=1200&size_unit=sqft#result";
+  "/valuation-tool?purpose=sale&type=flat&location=dhaka-mirpur&size=1200&size_unit=sqft#result";
 
 const FIELD =
   "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm";
@@ -57,7 +57,7 @@ export default async function ValuationPage({ searchParams }: Props) {
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-[1fr_minmax(0,28rem)] lg:items-start">
           <div className="min-w-0">
             <p className="text-sm font-semibold uppercase tracking-wide text-brand">
-              Price estimate
+              Valuation Tool
             </p>
             <h1 className="mt-2 max-w-xl text-3xl font-bold text-balance sm:text-4xl">
               What is your property worth today?
@@ -79,7 +79,7 @@ export default async function ValuationPage({ searchParams }: Props) {
           </div>
 
           <form
-            action="/valuation"
+            action="/valuation-tool"
             method="get"
             className="grid gap-3 rounded-2xl bg-surface p-5 shadow-lg"
           >
