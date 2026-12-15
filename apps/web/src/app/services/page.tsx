@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -196,126 +197,143 @@ const FAQ = [
 
 export default function ServicesPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <header className="max-w-3xl">
-        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
-          Property services
-        </h1>
-        <p className="mt-3 text-lg text-subtle">
-          Everything Asset Index does to help you find, price and pay for a
-          property or a car in Bangladesh, in one place. Here is what each
-          service does, who it is for and how to use it.
-        </p>
-      </header>
-
-      {/* Jump list */}
-      <nav aria-label="Services on this page" className="mt-8">
-        <ul className="flex flex-wrap gap-2">
-          {SERVICES.map((s) => (
-            <li key={s.id}>
-              <a
-                href={`#${s.id}`}
-                className="inline-flex rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-medium hover:border-brand hover:text-brand"
-              >
-                {s.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className="mt-10 grid gap-6">
-        {SERVICES.map((s, i) => (
-          <section
-            key={s.id}
-            id={s.id}
-            aria-labelledby={`${s.id}-title`}
-            className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 md:p-8"
-          >
-            <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
-              <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand">
-                  Service {i + 1}
-                </p>
-                <h2
-                  id={`${s.id}-title`}
-                  className="mt-1 text-2xl font-semibold tracking-tight"
-                >
-                  {s.title}
-                </h2>
-                <p className="mt-3 text-subtle">{s.intro}</p>
-                <p className="mt-3 text-sm">
-                  <span className="font-semibold">For: </span>
-                  {s.forWho}
-                </p>
-                <ul className="mt-5 grid gap-2.5 text-sm">
-                  {s.points.map((p) => (
-                    <li key={p} className="flex gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand"
-                      />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="min-w-0 rounded-xl bg-brand/5 p-5">
-                <h3 className="font-semibold">How it works</h3>
-                <ol className="mt-3 grid gap-3 text-sm">
-                  {s.steps.map((step, n) => (
-                    <li key={step} className="flex gap-3">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-on-brand">
-                        {n + 1}
-                      </span>
-                      <span className="pt-0.5">{step}</span>
-                    </li>
-                  ))}
-                </ol>
-                {s.note && (
-                  <p className="mt-4 border-t border-line pt-4 text-xs text-subtle">
-                    {s.note}
-                  </p>
-                )}
-                <Link
-                  href={s.cta.href}
-                  className="mt-5 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand hover:opacity-90"
-                >
-                  {s.cta.label}
-                </Link>
-              </div>
-            </div>
-          </section>
-        ))}
+    <>
+      {/* Owner's office photo, right under the header, edge to edge.
+          Shown whole (never cropped), so its height follows its width. */}
+      <div className="w-full bg-surface">
+        <Image
+          src="/services/hero.jpg"
+          alt="Asset Index staff helping customers with flats, cars, prices and paperwork in an office"
+          width={2752}
+          height={1157}
+          quality={90}
+          priority
+          sizes="100vw"
+          className="block h-auto w-full"
+        />
       </div>
 
-      <section aria-labelledby="faq-title" className="mt-14 max-w-3xl">
-        <h2 id="faq-title" className="text-2xl font-semibold tracking-tight">
-          Common questions
-        </h2>
-        <dl className="mt-5 grid gap-5">
-          {FAQ.map((f) => (
-            <div key={f.q}>
-              <dt className="font-semibold">{f.q}</dt>
-              <dd className="mt-1 text-sm text-subtle">{f.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <div className="mx-auto max-w-6xl px-4 py-10">
+        <header className="max-w-3xl">
+          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+            Property services
+          </h1>
+          <p className="mt-3 text-lg text-subtle">
+            Everything Asset Index does to help you find, price and pay for a
+            property or a car in Bangladesh, in one place. Here is what each
+            service does, who it is for and how to use it.
+          </p>
+        </header>
 
-      <section className="mt-14 rounded-2xl bg-brand/10 p-6 md:p-8">
-        <h2 className="text-xl font-semibold">Not sure where to start?</h2>
-        <p className="mt-2 max-w-2xl text-sm text-subtle">
-          Tell us what you are looking for and our team will point you to the
-          right service.
-        </p>
-        <Link
-          href="/about#contact"
-          className="mt-4 inline-flex h-10 items-center rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-brand hover:text-on-brand"
-        >
-          Contact our team
-        </Link>
-      </section>
-    </div>
+        {/* Jump list */}
+        <nav aria-label="Services on this page" className="mt-8">
+          <ul className="flex flex-wrap gap-2">
+            {SERVICES.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={`#${s.id}`}
+                  className="inline-flex rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-medium hover:border-brand hover:text-brand"
+                >
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-10 grid gap-6">
+          {SERVICES.map((s, i) => (
+            <section
+              key={s.id}
+              id={s.id}
+              aria-labelledby={`${s.id}-title`}
+              className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 md:p-8"
+            >
+              <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+                    Service {i + 1}
+                  </p>
+                  <h2
+                    id={`${s.id}-title`}
+                    className="mt-1 text-2xl font-semibold tracking-tight"
+                  >
+                    {s.title}
+                  </h2>
+                  <p className="mt-3 text-subtle">{s.intro}</p>
+                  <p className="mt-3 text-sm">
+                    <span className="font-semibold">For: </span>
+                    {s.forWho}
+                  </p>
+                  <ul className="mt-5 grid gap-2.5 text-sm">
+                    {s.points.map((p) => (
+                      <li key={p} className="flex gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand"
+                        />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="min-w-0 rounded-xl bg-brand/5 p-5">
+                  <h3 className="font-semibold">How it works</h3>
+                  <ol className="mt-3 grid gap-3 text-sm">
+                    {s.steps.map((step, n) => (
+                      <li key={step} className="flex gap-3">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-on-brand">
+                          {n + 1}
+                        </span>
+                        <span className="pt-0.5">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  {s.note && (
+                    <p className="mt-4 border-t border-line pt-4 text-xs text-subtle">
+                      {s.note}
+                    </p>
+                  )}
+                  <Link
+                    href={s.cta.href}
+                    className="mt-5 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand hover:opacity-90"
+                  >
+                    {s.cta.label}
+                  </Link>
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <section aria-labelledby="faq-title" className="mt-14 max-w-3xl">
+          <h2 id="faq-title" className="text-2xl font-semibold tracking-tight">
+            Common questions
+          </h2>
+          <dl className="mt-5 grid gap-5">
+            {FAQ.map((f) => (
+              <div key={f.q}>
+                <dt className="font-semibold">{f.q}</dt>
+                <dd className="mt-1 text-sm text-subtle">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="mt-14 rounded-2xl bg-brand/10 p-6 md:p-8">
+          <h2 className="text-xl font-semibold">Not sure where to start?</h2>
+          <p className="mt-2 max-w-2xl text-sm text-subtle">
+            Tell us what you are looking for and our team will point you to the
+            right service.
+          </p>
+          <Link
+            href="/about#contact"
+            className="mt-4 inline-flex h-10 items-center rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-brand hover:text-on-brand"
+          >
+            Contact our team
+          </Link>
+        </section>
+      </div>
+    </>
   );
 }

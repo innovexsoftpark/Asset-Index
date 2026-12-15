@@ -18,6 +18,8 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Allow quality 90 for owner photos that must look sharp (default is 75 only).
+  images: { qualities: [75, 90] },
   compress: true,
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
