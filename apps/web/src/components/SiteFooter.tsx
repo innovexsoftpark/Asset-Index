@@ -43,6 +43,13 @@ const COLUMNS = [
     ],
   },
   {
+    title: "Area guides",
+    links: [
+      { href: "/area-guides/bashundhara", label: "Bashundhara" },
+      { href: "/area-guides", label: "All area guides" },
+    ],
+  },
+  {
     title: "Company",
     links: [
       { href: "/about", label: "About us" },
@@ -196,7 +203,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 xl:grid-cols-5">
             {COLUMNS.map((col) => (
               <nav key={col.title} aria-label={col.title}>
                 <h2 className="text-sm font-semibold text-white">

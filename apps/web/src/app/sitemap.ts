@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { searchListings } from "@/lib/api";
+import { AREA_GUIDES } from "@/lib/areaGuides";
 import { GUIDES } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
 
@@ -14,6 +15,7 @@ const PAGES: [string, number][] = [
   ["/advertise", 0.5],
   ["/services", 0.5],
   ["/about", 0.5],
+  ["/area-guides", 0.5],
   ["/privacy", 0.2],
   ["/terms", 0.2],
   ["/cookies", 0.2],
@@ -31,6 +33,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const g of GUIDES) {
     entries.push({ url: `${SITE_URL}/news/${g.slug}`, priority: 0.5 });
+  }
+
+  for (const a of AREA_GUIDES) {
+    entries.push({ url: `${SITE_URL}/area-guides/${a.slug}`, priority: 0.6 });
   }
 
   // Published listings, newest first, up to 50 pages of results.
