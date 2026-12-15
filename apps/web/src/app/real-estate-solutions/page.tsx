@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -205,181 +206,196 @@ const WHATSAPP = "https://wa.me/8801977179498";
 
 export default function PropertyGuidePage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <nav aria-label="Breadcrumb" className="text-sm text-subtle">
-        <ol className="flex flex-wrap gap-1.5">
-          <li>
-            <Link href="/" className="hover:text-brand">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="text-foreground">
-            Property guide
-          </li>
-        </ol>
-      </nav>
-
-      <header className="mt-4 max-w-3xl">
-        <h1 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">
-          Buying, selling and renting,{" "}
-          <span className="text-brand">step by step</span>
-        </h1>
-        <p className="mt-3 text-lg text-subtle">
-          The steps in the order they happen, the checks that protect your
-          money, and where Asset Index can help along the way.
-        </p>
-      </header>
-
-      {/* Jump to a guide */}
-      <nav aria-label="Guides on this page" className="mt-8">
-        <ul className="flex flex-wrap gap-2">
-          {GUIDES.map((g) => (
-            <li key={g.id}>
-              <a
-                href={`#${g.id}`}
-                className="inline-flex rounded-full border border-line bg-surface px-5 py-2 text-sm font-semibold hover:border-brand hover:text-brand"
-              >
-                {g.tab}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className="mt-10 grid gap-8">
-        {GUIDES.map((g) => (
-          <section
-            key={g.id}
-            id={g.id}
-            aria-labelledby={`${g.id}-title`}
-            className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 md:p-8"
-          >
-            <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand">
-                {g.steps.length} steps
-              </p>
-              <h2
-                id={`${g.id}-title`}
-                className="mt-1 text-2xl font-semibold tracking-tight"
-              >
-                {g.title}
-              </h2>
-              <p className="mt-3 text-subtle">{g.intro}</p>
-            </div>
-
-            <ol className="mt-8 grid gap-6">
-              {g.steps.map((s, n) => (
-                <li key={s.title} className="flex gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-on-brand">
-                    {n + 1}
-                  </span>
-                  <div className="min-w-0 max-w-3xl pt-0.5">
-                    <h3 className="font-semibold">{s.title}</h3>
-                    <p className="mt-1.5 text-sm text-subtle">{s.body}</p>
-                    {s.checklist && (
-                      <ul className="mt-3 grid gap-2 text-sm">
-                        {s.checklist.map((c) => (
-                          <li key={c} className="flex gap-2.5">
-                            <span
-                              aria-hidden="true"
-                              className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand"
-                            />
-                            <span>{c}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {s.link && (
-                      <Link
-                        href={s.link.href}
-                        className="mt-3 inline-block text-sm font-semibold text-brand hover:underline"
-                      >
-                        {s.link.label} →
-                      </Link>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
+    <>
+      {/* Photo supplied by the owner, shown whole (it carries the logo), right under the header. */}
+      <div className="w-full bg-surface">
+        <Image
+          src="/guide/hero.jpg"
+          alt="A smiling couple holding the keys and deed of their new home with an Asset Index adviser"
+          width={2000}
+          height={1116}
+          priority
+          sizes="100vw"
+          className="mx-auto h-auto w-full max-w-[1600px]"
+        />
       </div>
 
-      <p className="mt-6 max-w-3xl text-xs text-subtle">
-        This guide is general information, not legal or financial advice. Fees,
-        taxes and rules change; confirm them with a lawyer, the sub-registrar&apos;s
-        office or your bank before you act.
-      </p>
+      <div className="mx-auto max-w-6xl px-4 py-10">
+        <nav aria-label="Breadcrumb" className="text-sm text-subtle">
+          <ol className="flex flex-wrap gap-1.5">
+            <li>
+              <Link href="/" className="hover:text-brand">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-foreground">
+              Property guide
+            </li>
+          </ol>
+        </nav>
 
-      <section
-        aria-labelledby="help-title"
-        className="mt-14 rounded-2xl bg-brand/10 p-6 md:p-8"
-      >
-        <h2 id="help-title" className="text-xl font-semibold">
-          Stuck on a step?
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm text-subtle">
-          Call or message our team. We can help you find listings, compare
-          prices and book visits. For checking papers, we suggest using your
-          own lawyer.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <a
-            href="tel:+8801971871496"
-            className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand hover:opacity-90"
-          >
-            Call {PHONE}
-          </a>
-          <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-brand hover:text-on-brand"
-          >
-            WhatsApp us
-          </a>
-        </div>
-      </section>
+        <header className="mt-4 max-w-3xl">
+          <h1 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">
+            Buying, selling and renting,{" "}
+            <span className="text-brand">step by step</span>
+          </h1>
+          <p className="mt-3 text-lg text-subtle">
+            The steps in the order they happen, the checks that protect your
+            money, and where Asset Index can help along the way.
+          </p>
+        </header>
 
-      <section aria-labelledby="next-title" className="mt-14">
-        <h2 id="next-title" className="text-2xl font-semibold tracking-tight">
-          Ready for the next step?
-        </h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              href: "/search?vertical=property",
-              title: "Find a property",
-              text: "Flats, houses, land and commercial space.",
-            },
-            {
-              href: "/post-property",
-              title: "Post your property",
-              text: "List it for sale or rent.",
-            },
-            {
-              href: "/home-loan",
-              title: "Home loan help",
-              text: "Instalment calculator and banks.",
-            },
-            {
-              href: "/news",
-              title: "More guides",
-              text: "Land papers, land units, renting and used cars.",
-            },
-          ].map((c) => (
-            <Link
-              key={c.href}
-              href={c.href}
-              className="rounded-xl border border-line bg-surface p-5 hover:border-brand"
+        {/* Jump to a guide */}
+        <nav aria-label="Guides on this page" className="mt-8">
+          <ul className="flex flex-wrap gap-2">
+            {GUIDES.map((g) => (
+              <li key={g.id}>
+                <a
+                  href={`#${g.id}`}
+                  className="inline-flex rounded-full border border-line bg-surface px-5 py-2 text-sm font-semibold hover:border-brand hover:text-brand"
+                >
+                  {g.tab}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-10 grid gap-8">
+          {GUIDES.map((g) => (
+            <section
+              key={g.id}
+              id={g.id}
+              aria-labelledby={`${g.id}-title`}
+              className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 md:p-8"
             >
-              <span className="font-semibold">{c.title}</span>
-              <span className="mt-1 block text-sm text-subtle">{c.text}</span>
-            </Link>
+              <div className="max-w-3xl">
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+                  {g.steps.length} steps
+                </p>
+                <h2
+                  id={`${g.id}-title`}
+                  className="mt-1 text-2xl font-semibold tracking-tight"
+                >
+                  {g.title}
+                </h2>
+                <p className="mt-3 text-subtle">{g.intro}</p>
+              </div>
+
+              <ol className="mt-8 grid gap-6">
+                {g.steps.map((s, n) => (
+                  <li key={s.title} className="flex gap-4">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-on-brand">
+                      {n + 1}
+                    </span>
+                    <div className="min-w-0 max-w-3xl pt-0.5">
+                      <h3 className="font-semibold">{s.title}</h3>
+                      <p className="mt-1.5 text-sm text-subtle">{s.body}</p>
+                      {s.checklist && (
+                        <ul className="mt-3 grid gap-2 text-sm">
+                          {s.checklist.map((c) => (
+                            <li key={c} className="flex gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand"
+                              />
+                              <span>{c}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {s.link && (
+                        <Link
+                          href={s.link.href}
+                          className="mt-3 inline-block text-sm font-semibold text-brand hover:underline"
+                        >
+                          {s.link.label} →
+                        </Link>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
           ))}
         </div>
-      </section>
-    </div>
+
+        <p className="mt-6 max-w-3xl text-xs text-subtle">
+          This guide is general information, not legal or financial advice.
+          Fees, taxes and rules change; confirm them with a lawyer, the
+          sub-registrar&apos;s office or your bank before you act.
+        </p>
+
+        <section
+          aria-labelledby="help-title"
+          className="mt-14 rounded-2xl bg-brand/10 p-6 md:p-8"
+        >
+          <h2 id="help-title" className="text-xl font-semibold">
+            Stuck on a step?
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-subtle">
+            Call or message our team. We can help you find listings, compare
+            prices and book visits. For checking papers, we suggest using your
+            own lawyer.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a
+              href="tel:+8801971871496"
+              className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand hover:opacity-90"
+            >
+              Call {PHONE}
+            </a>
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-brand hover:text-on-brand"
+            >
+              WhatsApp us
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="next-title" className="mt-14">
+          <h2 id="next-title" className="text-2xl font-semibold tracking-tight">
+            Ready for the next step?
+          </h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                href: "/search?vertical=property",
+                title: "Find a property",
+                text: "Flats, houses, land and commercial space.",
+              },
+              {
+                href: "/post-property",
+                title: "Post your property",
+                text: "List it for sale or rent.",
+              },
+              {
+                href: "/home-loan",
+                title: "Home loan help",
+                text: "Instalment calculator and banks.",
+              },
+              {
+                href: "/news",
+                title: "More guides",
+                text: "Land papers, land units, renting and used cars.",
+              },
+            ].map((c) => (
+              <Link
+                key={c.href}
+                href={c.href}
+                className="rounded-xl border border-line bg-surface p-5 hover:border-brand"
+              >
+                <span className="font-semibold">{c.title}</span>
+                <span className="mt-1 block text-sm text-subtle">{c.text}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
+    </>
   );
 }
