@@ -83,7 +83,7 @@ const GUIDES: Guide[] = [
           "What is included and what costs extra.",
           "Whether the price is open to negotiation.",
         ],
-        link: { href: "/valuation", label: "Check asking prices in an area" },
+        link: { href: "/valuation-tool", label: "Check asking prices in an area" },
       },
       {
         title: "Agree the terms and pay a token",
@@ -127,7 +127,7 @@ const GUIDES: Guide[] = [
       {
         title: "Set a fair asking price",
         body: "Look at what similar places in your area are listed for, per square foot or per katha. Price too high and serious buyers do not call.",
-        link: { href: "/valuation", label: "Check asking prices in an area" },
+        link: { href: "/valuation-tool", label: "Check asking prices in an area" },
       },
       {
         title: "Prepare the property",

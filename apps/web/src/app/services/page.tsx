@@ -97,7 +97,7 @@ const SERVICES: Service[] = [
       "Compare it with the listings you are looking at.",
     ],
     note: "This is a guide from asking prices, not a certified valuation. A bank, a court or a sale deed may need a licensed surveyor.",
-    cta: { href: "/valuation", label: "Check a price" },
+    cta: { href: "/valuation-tool", label: "Check a price" },
   },
   {
     id: "home-loan",
