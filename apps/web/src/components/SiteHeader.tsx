@@ -39,7 +39,7 @@ const NAV: NavLink[] = [
 // The phone menu has room for the pages the desktop bar leaves out.
 const MOBILE_NAV: NavLink[] = [
   ...NAV,
-  { href: "/valuation", label: "Price check" },
+  { href: "/valuation-tool", label: "Valuation Tool" },
   { href: "/account", label: "My account" },
   { href: "/login", label: "Sign in" },
   { href: "/register", label: "Register" },
