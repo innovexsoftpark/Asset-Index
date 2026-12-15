@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ListingCard } from "@/components/ListingCard";
 import { searchListings, type SearchParams } from "@/lib/api";
 
@@ -16,6 +17,72 @@ export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
   return { title: heading(await searchParams) };
+}
+
+/** Same search, another page number. */
+function pageHref(p: SearchParams, page: number) {
+  const qs = new URLSearchParams(
+    Object.entries({ ...p, page: page > 1 ? String(page) : "" }).filter(
+      ([, v]) => v !== undefined && v !== "",
+    ) as [string, string][],
+  ).toString();
+  return `/search${qs ? `?${qs}` : ""}`;
+}
+
+function Pager({
+  params,
+  current,
+  last,
+}: {
+  params: SearchParams;
+  current: number;
+  last: number;
+}) {
+  if (last <= 1) return null;
+  const pages = Array.from({ length: last }, (_, i) => i + 1);
+  const item = "rounded-lg border border-line px-3 py-1.5 text-sm";
+  return (
+    <nav
+      aria-label="Pages"
+      className="mt-8 flex flex-wrap items-center justify-center gap-2"
+    >
+      {current > 1 && (
+        <Link
+          href={pageHref(params, current - 1)}
+          className={`${item} hover:bg-muted`}
+        >
+          Previous
+        </Link>
+      )}
+      {pages.map((n) =>
+        n === current ? (
+          <span
+            key={n}
+            aria-current="page"
+            className={`${item} bg-brand text-on-brand border-transparent`}
+          >
+            {n}
+          </span>
+        ) : (
+          <Link
+            key={n}
+            href={pageHref(params, n)}
+            className={`${item} hover:bg-muted`}
+          >
+            {n}
+          </Link>
+        ),
+      )}
+      {current < last && (
+        <Link
+          href={pageHref(params, current + 1)}
+          className={`${item} hover:bg-muted`}
+        >
+          Next
+        </Link>
+      )}
+    </nav>
+  );
 }
 
 export default async function SearchPage({ searchParams }: Props) {
@@ -41,6 +108,13 @@ export default async function SearchPage({ searchParams }: Props) {
             <ListingCard key={l.id} listing={l} />
           ))}
         </div>
+      )}
+      {result && (
+        <Pager
+          params={params}
+          current={result.meta.current_page}
+          last={result.meta.last_page}
+        />
       )}
     </div>
   );
