@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -8,12 +8,12 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { ORG, SITE_URL, WEBSITE } from "@/lib/site";
 import "./globals.css";
 
-// Inter is the UI typeface used by most international marketplaces; it is
-// self-hosted at build time by next/font, so no request goes to Google.
-const inter = Inter({
+// Plus Jakarta Sans (owner's choice 2026-12-08, over Manrope, DM Sans and
+// Geist). Self-hosted at build time by next/font, so no request goes to Google.
+const siteFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-site",
 });
 
 export const metadata: Metadata = {
@@ -44,7 +44,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`h-full antialiased ${inter.variable}`}>
+    <html lang="en" className={`h-full antialiased ${siteFont.variable}`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
