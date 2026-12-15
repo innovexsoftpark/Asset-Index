@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\V1\Admin\AuditLogController;
 use App\Http\Controllers\Api\V1\Admin\BranchController;
 use App\Http\Controllers\Api\V1\Admin\CrmController;
+use App\Http\Controllers\Api\V1\Admin\Marketing\ContactController;
+use App\Http\Controllers\Api\V1\Admin\Marketing\MarketingOverviewController;
 use App\Http\Controllers\Api\V1\Admin\ModerationController;
 use App\Http\Controllers\Api\V1\Admin\RoleController;
 use App\Http\Controllers\Api\V1\Admin\Sms\SmsAutomationController;
@@ -202,6 +204,26 @@ Route::prefix('v1')->group(function () {
             Route::middleware('permission:sms.reports.view')->group(function () {
                 Route::get('gateway/balance', [SmsGatewayController::class, 'balance']);
                 Route::get('reports/{type}', SmsReportController::class);
+            });
+        });
+
+        // Marketing: dashboard and the shared SMS + email contact list.
+        Route::prefix('admin/marketing')->group(function () {
+            Route::get('overview', MarketingOverviewController::class)->middleware('permission:marketing.view');
+            Route::middleware('permission:contacts.view')->group(function () {
+                Route::get('contacts', [ContactController::class, 'index']);
+                Route::get('contacts/duplicates', [ContactController::class, 'duplicates']);
+                Route::get('contacts/tags', [ContactController::class, 'tags']);
+                Route::get('contacts/{contact}', [ContactController::class, 'show'])->whereNumber('contact');
+            });
+            Route::middleware('permission:contacts.manage')->group(function () {
+                Route::post('contacts', [ContactController::class, 'store']);
+                Route::get('contacts/export', [ContactController::class, 'export'])->middleware('throttle:20,1');
+                Route::post('contacts/import', [ContactController::class, 'import'])->middleware('throttle:20,1');
+                Route::patch('contacts/{contact}', [ContactController::class, 'update'])->whereNumber('contact');
+                Route::delete('contacts/{contact}', [ContactController::class, 'destroy'])->whereNumber('contact');
+                Route::post('contacts/{contact}/consent', [ContactController::class, 'consent'])->whereNumber('contact');
+                Route::post('contacts/{contact}/notes', [ContactController::class, 'note'])->whereNumber('contact');
             });
         });
 

@@ -1,0 +1,237 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { usePermissions } from "@/lib/permissions";
+import { sessionSnapshot, subscribeSession } from "@/lib/session";
+import { type Lang, LangProvider, useT } from "../sms/shared";
+import { ContactList } from "./ContactList";
+import { MarketingOverview } from "./MarketingOverview";
+
+type Tab = "overview" | "contacts";
+
+const TABS: [Tab, string, string][] = [
+  ["overview", "Overview", "marketing.view"],
+  ["contacts", "Contacts", "contacts.view"],
+];
+
+// Same saved choice as the Bulk SMS pages, so language and theme carry over.
+const PREF = "assetindex.sms.prefs";
+
+type Prefs = { lang: Lang; theme: "system" | "light" | "dark" };
+
+function readPrefs(): Prefs {
+  try {
+    const p = JSON.parse(localStorage.getItem(PREF) ?? "{}");
+    return {
+      lang: p.lang === "bn" ? "bn" : "en",
+      theme: ["light", "dark"].includes(p.theme) ? p.theme : "system",
+    };
+  } catch {
+    return { lang: "en", theme: "system" };
+  }
+}
+
+/** Marketing back office: the overview and the shared SMS + email contact list. */
+export function MarketingAdmin() {
+  const raw = useSyncExternalStore(
+    subscribeSession,
+    sessionSnapshot,
+    () => null,
+  );
+  const session = raw ? (JSON.parse(raw) as { token: string }) : null;
+  const token = session?.token;
+  const access = usePermissions(token);
+
+  const [prefs, setPrefs] = useState<Prefs>({ lang: "en", theme: "system" });
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- load saved preferences after mount
+  useEffect(() => setPrefs(readPrefs()), []);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (prefs.theme === "system") delete root.dataset.theme;
+    else root.dataset.theme = prefs.theme;
+    root.lang = prefs.lang;
+    try {
+      localStorage.setItem(PREF, JSON.stringify(prefs));
+    } catch {
+      // storage blocked: the choice lasts for this visit only
+    }
+    return () => {
+      delete root.dataset.theme;
+      root.lang = "en";
+    };
+  }, [prefs]);
+
+  const tabs = TABS.filter(([, , perm]) => access.can(perm));
+  const [picked, setPicked] = useState<Tab | null>(null);
+  const tab = picked ?? tabs[0]?.[0] ?? null;
+
+  return (
+    <LangProvider value={prefs.lang}>
+      <Shell
+        token={token}
+        loaded={access.loaded}
+        tabs={tabs}
+        tab={tab}
+        setTab={setPicked}
+        prefs={prefs}
+        setPrefs={setPrefs}
+        showSms={access.can("sms.view")}
+      >
+        {token && tab === "overview" && (
+          <MarketingOverview
+            token={token}
+            canContacts={access.can("contacts.view")}
+            onContacts={() => setPicked("contacts")}
+          />
+        )}
+        {token && tab === "contacts" && (
+          <ContactList
+            token={token}
+            canManage={access.can("contacts.manage")}
+          />
+        )}
+      </Shell>
+    </LangProvider>
+  );
+}
+
+function Shell({
+  token,
+  loaded,
+  tabs,
+  tab,
+  setTab,
+  prefs,
+  setPrefs,
+  showSms,
+  children,
+}: {
+  token: string | undefined;
+  loaded: boolean;
+  tabs: [Tab, string, string][];
+  tab: Tab | null;
+  setTab: (t: Tab) => void;
+  prefs: Prefs;
+  setPrefs: (p: Prefs) => void;
+  showSms: boolean;
+  children: React.ReactNode;
+}) {
+  const t = useT();
+
+  const toolbar = (
+    <div className="no-print flex flex-wrap items-center gap-2 text-sm">
+      <div
+        role="group"
+        aria-label={t("Language")}
+        className="inline-flex rounded-lg border border-line bg-surface p-0.5"
+      >
+        {(
+          [
+            ["en", "English"],
+            ["bn", "বাংলা"],
+          ] as const
+        ).map(([k, label]) => (
+          <button
+            key={k}
+            aria-pressed={prefs.lang === k}
+            onClick={() => setPrefs({ ...prefs, lang: k })}
+            className={`rounded-md px-3 py-1.5 font-medium ${
+              prefs.lang === k ? "bg-brand text-on-brand" : ""
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <label className="inline-flex items-center gap-2">
+        <span className="text-subtle">{t("Theme")}</span>
+        <select
+          value={prefs.theme}
+          onChange={(e) =>
+            setPrefs({ ...prefs, theme: e.target.value as Prefs["theme"] })
+          }
+          className="rounded-lg border border-line bg-surface px-2 py-1.5"
+        >
+          <option value="system">{t("Same as device")}</option>
+          <option value="light">{t("Light")}</option>
+          <option value="dark">{t("Dark")}</option>
+        </select>
+      </label>
+    </div>
+  );
+
+  if (token && !loaded) {
+    return (
+      <p className="mx-auto max-w-xl px-4 py-16 text-center text-subtle">
+        {t("Loading…")}
+      </p>
+    );
+  }
+  if (!token || tabs.length === 0) {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-16 text-center">
+        <div className="mb-6 flex justify-center">{toolbar}</div>
+        <h1 className="text-2xl font-bold">{t("Marketing and contacts")}</h1>
+        <p className="mt-3 text-subtle">
+          {t(
+            "This page is for Asset Index staff with marketing or contact access. Please log in with such an account.",
+          )}{" "}
+          <Link href="/login" className="text-brand underline">
+            {t("Log in")}
+          </Link>
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8">
+      <div className="no-print flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div className="flex flex-wrap gap-4 text-sm">
+            <Link href="/dashboard" className="text-subtle underline">
+              ← {t("Sales dashboard")}
+            </Link>
+            {showSms && (
+              <Link href="/dashboard/sms" className="text-brand underline">
+                {t("Bulk SMS")}
+              </Link>
+            )}
+          </div>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight">
+            {t("Marketing and contacts")}
+          </h1>
+          <p className="mt-1 text-sm text-subtle">
+            {t(
+              "One contact list for SMS and email. Every figure here is counted from our own records.",
+            )}
+          </p>
+        </div>
+        {toolbar}
+      </div>
+      <div
+        role="tablist"
+        aria-label={t("Section")}
+        className="no-print mt-6 flex gap-2 overflow-x-auto pb-1"
+      >
+        {tabs.map(([k, label]) => (
+          <button
+            key={k}
+            role="tab"
+            aria-selected={tab === k}
+            onClick={() => setTab(k)}
+            className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium ${
+              tab === k
+                ? "border-brand bg-brand text-on-brand"
+                : "border-line bg-surface"
+            }`}
+          >
+            {t(label)}
+          </button>
+        ))}
+      </div>
+      <div className="mt-6">{children}</div>
+    </div>
+  );
+}

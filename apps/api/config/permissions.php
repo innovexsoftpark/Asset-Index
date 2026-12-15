@@ -31,6 +31,10 @@ return [
         'sms.gateway.manage' => ['SMS', 'Set up SMS providers, sender IDs, rates and balance'],
         'sms.reports.view' => ['SMS', 'See SMS reports, costs and expenses'],
         'sms.all-branches' => ['SMS', 'Work with SMS contacts and campaigns of every branch'],
+        'marketing.view' => ['Marketing', 'Open the marketing dashboard (contacts, growth, SMS and email figures)'],
+        'contacts.view' => ['Contacts', 'See the shared SMS and email contact list and each contact\'s timeline'],
+        'contacts.manage' => ['Contacts', 'Add, import, edit, export and delete contacts and record their consent'],
+        'contacts.all-branches' => ['Contacts', 'Work with the contacts of every branch'],
     ],
 
     // key => [name, description, permissions]
@@ -39,6 +43,7 @@ return [
         'branch-manager' => ['Branch manager', 'Runs one branch: its listings, leads and staff', [
             'listings.view', 'listings.moderate', 'crm.view', 'crm.manage', 'branches.view', 'staff.view', 'audit.view',
             'sms.view', 'sms.contacts.manage', 'sms.campaigns.create', 'sms.campaigns.approve', 'sms.send.direct', 'sms.reports.view',
+            'marketing.view', 'contacts.view', 'contacts.manage',
         ]],
         'sales-agent' => ['Sales agent', 'Works the leads given to them', ['listings.view', 'crm.view', 'crm.manage']],
         'accountant' => ['Accountant', 'Finance work (accounting arrives in a later phase)', ['listings.view', 'sms.view', 'sms.reports.view']],
@@ -47,15 +52,17 @@ return [
         'marketing-manager' => ['Marketing manager', 'Runs SMS campaigns: audiences, approvals and reports', [
             'crm.view', 'sms.view', 'sms.contacts.manage', 'sms.campaigns.create', 'sms.campaigns.approve',
             'sms.templates.approve', 'sms.reports.view', 'sms.all-branches',
+            'marketing.view', 'contacts.view', 'contacts.manage', 'contacts.all-branches',
         ]],
         'marketing-executive' => ['Marketing executive', 'Writes campaigns and test SMS, then sends them for approval', [
-            'sms.view', 'sms.contacts.manage', 'sms.campaigns.create',
+            'sms.view', 'sms.contacts.manage', 'sms.campaigns.create', 'marketing.view', 'contacts.view', 'contacts.manage',
         ]],
         'sales-manager' => ['Sales manager', 'Leads the sales team, its follow-ups and sales SMS', [
             'listings.view', 'crm.view', 'crm.manage', 'sms.view', 'sms.send.direct', 'sms.campaigns.create', 'sms.reports.view',
+            'contacts.view',
         ]],
         'sales-executive' => ['Sales executive', 'Works leads and sends SMS to their own customers', [
-            'listings.view', 'crm.view', 'crm.manage', 'sms.view', 'sms.send.direct',
+            'listings.view', 'crm.view', 'crm.manage', 'sms.view', 'sms.send.direct', 'contacts.view',
         ]],
     ],
 ];

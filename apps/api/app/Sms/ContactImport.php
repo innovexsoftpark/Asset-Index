@@ -25,10 +25,15 @@ final class ContactImport
         'budget_min' => ['budget min', 'budget_min', 'min budget'],
         'budget_max' => ['budget max', 'budget_max', 'max budget', 'budget'],
         'notes' => ['notes', 'note', 'comment', 'comments'],
+        'tags' => ['tags', 'tag', 'labels'],
+        'birthday' => ['birthday', 'date of birth', 'dob', 'জন্মদিন'],
     ];
 
-    /** @return array<int, array<string, string>> */
-    public static function read(UploadedFile $file): array
+    /**
+     * @param  string[]  $needOneOf  columns of which at least one must be present
+     * @return array<int, array<string, string>>
+     */
+    public static function read(UploadedFile $file, array $needOneOf = ['phone']): array
     {
         $ext = strtolower($file->getClientOriginalExtension());
         $table = $ext === 'xlsx' ? self::xlsx($file->getRealPath()) : self::csv($file->getRealPath());
@@ -48,8 +53,10 @@ final class ContactImport
                 }
             }
         }
-        if (! in_array('phone', $map, true)) {
-            throw ValidationException::withMessages(['file' => 'No phone column found. Name a column "Phone" or "Mobile".']);
+        if (! array_intersect($needOneOf, $map)) {
+            throw ValidationException::withMessages(['file' => $needOneOf === ['phone']
+                ? 'No phone column found. Name a column "Phone" or "Mobile".'
+                : 'No phone or email column found. Name a column "Phone", "Mobile" or "Email".']);
         }
 
         $rows = [];

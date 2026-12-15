@@ -201,6 +201,14 @@ export function CrmDashboard() {
               Bulk SMS
             </Link>
           )}
+          {(access.can("marketing.view") || access.can("contacts.view")) && (
+            <Link
+              href="/dashboard/marketing"
+              className="mt-2 ml-4 inline-block text-sm font-medium text-brand underline"
+            >
+              Marketing and contacts
+            </Link>
+          )}
         </div>
         <div
           role="tablist"

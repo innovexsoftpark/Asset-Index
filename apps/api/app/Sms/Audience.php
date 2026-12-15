@@ -73,7 +73,7 @@ class Audience
     public static function applyEligibility(Builder $q, string $type): Builder
     {
         $q->whereNull('opted_out_at')
-            ->whereNotExists(fn ($s) => $s->from('sms_suppression_list')->whereColumn('sms_suppression_list.phone', 'sms_contacts.phone'));
+            ->whereNotExists(fn ($s) => $s->from('sms_suppression_list')->whereColumn('sms_suppression_list.phone', 'contacts.phone'));
 
         if ($type === 'promotional') {
             $q->where('consent_status', 'granted');
@@ -89,7 +89,7 @@ class Audience
     {
         $matched = self::matching($audience, $viewer)->count();
         $suppressed = self::matching($audience, $viewer)->where(fn ($w) => $w->whereNotNull('opted_out_at')
-            ->orWhereExists(fn ($s) => $s->from('sms_suppression_list')->whereColumn('sms_suppression_list.phone', 'sms_contacts.phone')))->count();
+            ->orWhereExists(fn ($s) => $s->from('sms_suppression_list')->whereColumn('sms_suppression_list.phone', 'contacts.phone')))->count();
         $eligible = self::eligible($audience, $type, $viewer)->count();
 
         return [
