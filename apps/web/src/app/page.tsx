@@ -83,9 +83,11 @@ export default async function Home() {
 
   return (
     <>
-      {/* First screen: the 25-second promo reel fills the viewport. Phones in
-          portrait get the vertical cut so the text in the video is not cropped. */}
-      <section className="relative h-[calc(100svh-113px)] w-full lg:h-[calc(100svh-145px)] overflow-hidden bg-black">
+      {/* First screen: the 41-second promo reel, one inch (96px) taller than the
+          space under the header (owner request 2026-12-07). Phones in
+          portrait get the vertical cut. Header is 113px (145px on lg), so
+          100svh - header + 96px = 100svh-17px (100svh-49px on lg). */}
+      <section className="relative h-[calc(100svh-17px)] w-full lg:h-[calc(100svh-49px)] overflow-hidden bg-black">
         <video
           className="absolute inset-0 h-full w-full object-cover"
           poster="/videos/promo-poster.jpg"
