@@ -90,6 +90,16 @@ class Listing extends Model
         return $this->belongsToMany(Amenity::class);
     }
 
+    public function reports(): HasMany
+    {
+        return $this->hasMany(Report::class);
+    }
+
+    public function moderationLogs(): HasMany
+    {
+        return $this->hasMany(ModerationLog::class)->latest();
+    }
+
     public function inquiries(): HasMany
     {
         return $this->hasMany(Inquiry::class);

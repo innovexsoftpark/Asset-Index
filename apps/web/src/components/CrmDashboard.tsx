@@ -164,7 +164,13 @@ export function CrmDashboard() {
             Sales dashboard
           </h1>
           <p className="mt-1 text-sm text-subtle">
-            Every enquiry from the site, from first message to closed deal.
+            Every enquiry from the site, from first message to closed deal.{" "}
+            <Link
+              href="/dashboard/listings"
+              className="font-semibold text-brand underline"
+            >
+              Ads to check, reports and users
+            </Link>
           </p>
         </div>
         <div

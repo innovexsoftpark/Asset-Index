@@ -40,6 +40,8 @@ class ListingResource extends JsonResource
                 'handover' => $property->handover,
             ] : null,
             'car' => $car ? [
+                'car_make_id' => $car->car_make_id,
+                'car_model_id' => $car->car_model_id,
                 'make' => $car->make?->name,
                 'model' => $car->model?->name,
                 'year' => $car->year,
@@ -50,10 +52,15 @@ class ListingResource extends JsonResource
                 'engine_cc' => $car->engine_cc,
                 'condition' => $car->condition,
             ] : null,
+            'cover_url' => $this->whenLoaded('media', fn () => ($this->media->firstWhere('is_cover', true) ?? $this->media->first())?->url()),
             'media' => $this->whenLoaded('media', fn () => $this->media->map(fn ($m) => [
-                'path' => $m->path,
+                'id' => $m->id,
+                'url' => $m->url(),
                 'is_cover' => $m->is_cover,
-            ])),
+            ])->values()),
+            'seller' => $this->when($request->user()?->isAdmin() && $this->relationLoaded('user'), fn () => $this->user?->only(['name', 'email', 'phone'])),
+            'open_reports' => $this->whenCounted('reports'),
+            'rejection_reason' => $this->when($request->user()?->id === $this->user_id || $request->user()?->isAdmin(), $this->rejection_reason),
         ];
     }
 }

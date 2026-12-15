@@ -22,6 +22,7 @@ cd apps/api
 composer install
 cp .env.example .env && php artisan key:generate
 php artisan migrate --seed      # locations, car makes, and sample listings in local
+php artisan storage:link        # serves uploaded photos (MEDIA_DISK=public)
 php artisan serve
 
 # 3. Website on http://localhost:3000
@@ -44,9 +45,22 @@ All routes are under `/api/v1` and return JSON.
 | GET | `/listings` | Filters: `vertical` (property, car), `purpose` (sale, rent), `type`, `bedrooms`, `make`, `condition`, `location` (slug, includes child areas), `q`, `min_price`, `max_price`, `sort`, `page` |
 | GET | `/listings/{slug}` | Published listings only |
 | POST | `/listings` | Signed in. New listings start as `pending` until moderation. |
-| GET | `/me/listings` | The signed-in user's listings in every status |
+| PUT · DELETE | `/listings/{slug}` | Owner only. An edit sends the ad back to `pending`. |
+| POST | `/listings/{slug}/sold` | Owner marks a live ad as sold |
+| POST · PATCH | `/listings/{slug}/media` | Owner uploads photos (`photos[]`, JPG/PNG/WebP, up to 20 per ad) or sets cover and order |
+| DELETE | `/listings/{slug}/media/{id}` | Owner removes a photo |
+| POST · DELETE | `/listings/{slug}/favorite` | Save or unsave an ad |
+| POST | `/listings/{slug}/reports` | Report an ad (fake, sold, wrong price, duplicate, other). Sign-in optional. |
+| GET | `/me/listings`, `/me/listings/{slug}` | The signed-in user's listings in every status (`?status=`) |
+| GET | `/me/favorites`, `/me/inquiries` | Saved ads, and messages sent about your ads |
+| GET · POST · DELETE | `/me/saved-searches` | Up to 20 saved searches |
+| PATCH | `/auth/me` · PUT `/auth/password` | Profile and password |
+| GET · POST | `/admin/listings`, `/admin/listings/{id}/approve`, `/admin/listings/{id}/reject` | Admin moderation queue |
+| GET · PATCH | `/admin/reports`, `/admin/users` | Admin: deal with reports, change roles, suspend users |
 | POST | `/listings/{slug}/inquiries` | Contact the seller. Sign-in optional. |
 | GET | `/locations`, `/car-makes` | Reference data |
+
+Photos are turned upright, shrunk to at most 2000px on the long side (never cropped) and saved as JPEG without EXIF/GPS data. They go to the disk named by `MEDIA_DISK` (`public` by default, `s3` for S3 or MinIO).
 
 Prices are stored in whole taka. Land sizes keep the unit the seller typed (katha, decimal, bigha, sqft) plus a normalised `size_sqft`.
 
