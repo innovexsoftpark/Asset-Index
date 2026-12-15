@@ -34,6 +34,17 @@ class DemoListingSeeder extends Seeder
             ['dhaka-mirpur', 'sale', 'flat', 'Corner 3 bed flat in Mirpur DOHS with two balconies', 9500000, 1250, 'sqft', 3, 3],
             ['dhaka-mirpur', 'sale', 'flat', 'Compact 2 bed flat near Mirpur 1 bus stand, ready to move in', 7150000, 1100, 'sqft', 2, 2],
             ['dhaka-mohammadpur', 'sale', 'flat', 'Third-floor 3 bed flat off Ring Road, Mohammadpur', 9800000, 1350, 'sqft', 3, 2],
+            // Commercial demo listings (invented sample text, prices are placeholders).
+            ['dhaka-gulshan', 'rent', 'commercial', 'Furnished office suite on Gulshan Avenue with meeting room', 180000, 2400, 'sqft', null, 2],
+            ['dhaka-motijheel', 'rent', 'commercial', 'Office space in Motijheel near the bank district', 95000, 1800, 'sqft', null, 2],
+            ['dhaka-banani', 'sale', 'commercial', 'Ground-floor showroom on Banani Road 11', 65000000, 2200, 'sqft', null, 1],
+            ['dhaka-dhanmondi', 'rent', 'commercial', 'Restaurant space with kitchen setup in Dhanmondi 27', 150000, 2600, 'sqft', null, 2],
+            ['dhaka-mirpur', 'rent', 'commercial', 'Corner shop facing the main road in Mirpur 10', 45000, 450, 'sqft', null, 1],
+            ['dhaka-uttara', 'sale', 'commercial', 'Office floor in Uttara Sector 3, ready for handover', 32000000, 3000, 'sqft', null, 2],
+            ['dhaka-mohakhali', 'rent', 'commercial', 'Small office near Mohakhali bus terminal, good for a startup', 55000, 900, 'sqft', null, 1],
+            ['gazipur-tongi', 'rent', 'commercial', 'Warehouse with truck access in Tongi industrial area', 220000, 12000, 'sqft', null, 2],
+            ['narayanganj-fatullah', 'sale', 'commercial', 'Factory shed on 30 decimal land in Fatullah', 75000000, 30, 'decimal', null, 2],
+            ['chattogram-agrabad', 'rent', 'commercial', 'Office floor in Agrabad commercial area, Chattogram', 120000, 2800, 'sqft', null, 2],
         ];
         foreach ($properties as $i => [$loc, $purpose, $type, $title, $price, $size, $unit, $beds, $baths]) {
             $listing = $this->listing($seller, Listing::VERTICAL_PROPERTY, $purpose, $title, $price, $loc, $i);
