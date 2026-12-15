@@ -40,6 +40,7 @@ const COLUMNS = [
     links: [
       { href: "/valuation", label: "Price check" },
       { href: "/home-loan", label: "Home loan calculator" },
+      { href: "/real-estate-solutions", label: "Buy, sell and rent guide" },
       { href: "/news", label: "Buying and renting guides" },
     ],
   },

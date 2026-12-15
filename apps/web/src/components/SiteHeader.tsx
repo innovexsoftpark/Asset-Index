@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { MobileMenu, type NavLink } from "./MobileMenu";
 
-// Sub menu under "Buy". Same five searches as the footer's Property column.
+// Sub menu under "Buy". "Buy" itself opens the full sale search and "Rent"
+// has its own top-level link, so neither is repeated here.
 const BUY_MENU = [
-  { href: "/search?vertical=property&purpose=sale", label: "Buy property" },
-  { href: "/search?vertical=property&purpose=rent", label: "Rent property" },
   {
     href: "/search?vertical=property&purpose=sale&type=flat",
     label: "Flats for sale",
@@ -27,12 +26,11 @@ const NAV: NavLink[] = [
     children: BUY_MENU,
   },
   { href: "/search?vertical=property&purpose=rent", label: "Rent" },
-  { href: "/search?vertical=property&type=commercial", label: "Commercial" },
   { href: "/search?vertical=car", label: "Cars" },
   { href: "/home-loan", label: "Home loan" },
   { href: "/services", label: "Services" },
   { href: "/advertise", label: "Advertise" },
-  { href: "/news", label: "Property guide" },
+  { href: "/real-estate-solutions", label: "Property guide" },
   { href: "/about", label: "About us" },
   { href: "/about#contact", label: "Contact" },
 ];
