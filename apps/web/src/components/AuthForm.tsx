@@ -107,7 +107,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             href="/post-property"
             className="rounded-lg bg-brand px-5 py-2.5 font-semibold text-on-brand"
           >
-            Post a free ad
+            Post your property or car
           </Link>
           <button
             type="button"

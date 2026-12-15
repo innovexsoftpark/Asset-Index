@@ -40,7 +40,6 @@ const COLUMNS = [
       { href: "/valuation", label: "Price check" },
       { href: "/home-loan", label: "Home loan calculator" },
       { href: "/news", label: "Buying and renting guides" },
-      { href: "/post-property", label: "Post a free ad" },
     ],
   },
   {
@@ -120,16 +119,10 @@ export function SiteFooter() {
               Selling or renting out a property or a car?
             </p>
             <p className="mt-1 text-sm">
-              Post your ad free and reach buyers across Bangladesh.
+              Talk to our team and we will help you reach buyers across Bangladesh.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link
-              href="/post-property"
-              className="inline-flex h-11 items-center rounded-lg bg-[#2c9420] px-5 text-sm font-semibold text-white transition hover:bg-[#33a825]"
-            >
-              Post a free ad
-            </Link>
             <Link
               href="/about#contact"
               className="inline-flex h-11 items-center rounded-lg border border-white/25 px-5 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/5"

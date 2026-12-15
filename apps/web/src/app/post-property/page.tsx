@@ -3,7 +3,7 @@ import { PostListingForm } from "@/components/PostListingForm";
 import { getCarMakes, getLocations, groupAreas } from "@/lib/api";
 
 export const metadata: Metadata = {
-  title: "Post a free ad",
+  title: "Post your property or car",
   description:
     "Sell or rent out a flat, house, plot or commercial space, or sell a car, anywhere in Bangladesh. Posting on Asset Index is free.",
 };
@@ -31,7 +31,7 @@ export default async function PostPropertyPage() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)] lg:items-start">
         <div className="min-w-0">
           <span className="text-xs font-semibold uppercase tracking-wide text-brand">
-            Post a free ad
+            Post your property or car
           </span>
           <h1 className="mt-2 text-3xl font-bold text-balance sm:text-4xl">
             Sell or rent out your property, or sell your car

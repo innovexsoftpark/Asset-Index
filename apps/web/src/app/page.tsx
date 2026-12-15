@@ -96,7 +96,7 @@ export default async function Home() {
           loop
           playsInline
           preload="metadata"
-          aria-label="Short video about Asset Index: buy, sell or rent flats, houses, land and commercial space, buy and sell cars, and post a free ad."
+          aria-label="Short video about Asset Index: buy, sell or rent flats, houses, land and commercial space, buy and sell cars, and post your own ad."
         >
           <source
             src="/videos/asset-index-promo-vertical.mp4"
