@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { ContactForm } from "@/components/ContactForm";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About us",
   description:
     "Asset Index is a marketplace for land, flats, houses, commercial space and cars across Bangladesh.",
@@ -173,6 +175,16 @@ export default function AboutPage() {
               info.assetindex@gmail.com
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-10">
+        <div className="max-w-2xl rounded-2xl border border-line bg-surface p-6">
+          <h3 className="text-lg font-semibold">Or send us a message</h3>
+          <p className="mt-1 mb-4 text-sm text-subtle">
+            Leave your number and we will call you back.
+          </p>
+          <ContactForm />
         </div>
       </section>
 

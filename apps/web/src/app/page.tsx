@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ListingCard } from "@/components/ListingCard";
 import { SearchBox } from "@/components/SearchBox";
 import { searchListings } from "@/lib/api";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const CATEGORIES = [
   {

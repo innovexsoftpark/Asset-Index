@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AdvertiseForm } from "@/components/AdvertiseForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/advertise" },
   title: "Advertise with us",
   description:
     "List land, flats, houses, commercial space and cars for free, and get more buyers and tenants with featured promotion.",

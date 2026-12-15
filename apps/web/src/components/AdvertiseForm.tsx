@@ -1,57 +1,55 @@
 "use client";
 
 import { useState } from "react";
+import { ErrorList, Sent } from "@/components/FormStatus";
+import { FIELD, PHONE_PROPS, asErrors, sendJSON } from "@/lib/forms";
+import { trackConversion } from "@/lib/track";
 
-// Lead form for the advertise page. It is not connected to the API yet:
-// submitting only shows a confirmation. The lead endpoint comes with the
-// agent dashboard work, so nothing is sent or stored today.
+/** Call-back request on the advertise page. Saved as an "advertise" lead in the CRM. */
 export function AdvertiseForm() {
-  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState("");
+  const [errors, setErrors] = useState<string[]>([]);
 
-  if (sent) {
-    return (
-      <p
-        role="status"
-        className="rounded-xl border border-brand bg-brand/10 p-6 text-sm"
-      >
-        Thanks. This form is a preview and did not send anything yet. Once it is
-        connected, our team will reply within one working day.
-      </p>
-    );
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    setBusy(true);
+    setErrors([]);
+    try {
+      const res = await sendJSON("/leads", {
+        source: "advertise",
+        name: f.get("name"),
+        phone: f.get("phone"),
+        role: f.get("role"),
+        volume: f.get("volume"),
+        message: f.get("message") || null,
+      });
+      trackConversion("advertise_lead");
+      setDone(res.message ?? "Thanks. Our team will call you.");
+    } catch (err) {
+      setErrors(asErrors(err));
+    } finally {
+      setBusy(false);
+    }
   }
 
-  const field =
-    "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm";
+  if (done) return <Sent>{done} We usually call within one working day.</Sent>;
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        setSent(true);
-      }}
-      className="grid gap-4 sm:grid-cols-2"
-    >
+    <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+      <ErrorList errors={errors} />
       <label className="flex flex-col gap-1 text-sm font-medium">
         Your name
-        <input required name="name" autoComplete="name" className={field} />
+        <input required name="name" autoComplete="name" className={FIELD} />
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
         Mobile number
-        <input
-          required
-          name="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          placeholder="01XXXXXXXXX"
-          pattern="(\+?88)?01[3-9][0-9]{8}"
-          title="A Bangladeshi mobile number, e.g. 01712345678"
-          className={field}
-        />
+        <input required name="phone" {...PHONE_PROPS} className={FIELD} />
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
         I am
-        <select name="role" className={field} defaultValue="owner">
+        <select name="role" className={FIELD} defaultValue="owner">
           <option value="owner">An owner selling or renting</option>
           <option value="agent">A property agent</option>
           <option value="developer">A developer with a project</option>
@@ -60,7 +58,7 @@ export function AdvertiseForm() {
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
         Number of listings
-        <select name="volume" className={field} defaultValue="1">
+        <select name="volume" className={FIELD} defaultValue="1">
           <option value="1">Just one</option>
           <option value="2-10">2 to 10</option>
           <option value="11-50">11 to 50</option>
@@ -73,15 +71,16 @@ export function AdvertiseForm() {
           name="message"
           rows={3}
           placeholder="For example: a 3 bed flat in Mirpur, or a new project in Purbachal"
-          className={field}
+          className={FIELD}
         />
       </label>
       <div className="sm:col-span-2">
         <button
           type="submit"
-          className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-on-brand"
+          disabled={busy}
+          className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-on-brand disabled:opacity-60"
         >
-          Request a call back
+          {busy ? "Sending…" : "Request a call back"}
         </button>
       </div>
     </form>

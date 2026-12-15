@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { NewsletterForm } from "@/components/NewsletterForm";
 
 // Footer link columns. Every link points at a page that exists today.
 const COLUMNS = [
@@ -190,8 +191,26 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-[#8a978f] sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Asset Index. All rights reserved.</p>
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 md:grid-cols-[1fr_auto] md:items-end">
+          <NewsletterForm />
+          <p className="text-xs text-[#8a978f]">
+            We never share your email. Read our{" "}
+            <Link href="/privacy" className="underline hover:text-[#7fd65f]">
+              privacy policy
+            </Link>
+            .
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 pt-6 pb-24 text-xs text-[#8a978f] sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} Asset Index. All rights reserved. ·{" "}
+            <Link href="/privacy" className="hover:text-[#7fd65f]">
+              Privacy
+            </Link>
+          </p>
           <p>Built and run by Innovex Softpark, Bangladesh.</p>
         </div>
       </div>

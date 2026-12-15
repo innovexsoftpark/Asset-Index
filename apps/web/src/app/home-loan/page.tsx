@@ -5,6 +5,7 @@ import { HomeLoanForm } from "@/components/HomeLoanForm";
 import { getLocations, groupAreas } from "@/lib/api";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/home-loan" },
   title: "Home loan",
   description:
     "Work out your monthly instalment and ask for a free home loan consultation for a flat, house or plot in Bangladesh.",

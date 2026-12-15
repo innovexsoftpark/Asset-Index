@@ -3,6 +3,7 @@ import Link from "next/link";
 import { GUIDES, formatDate } from "@/lib/guides";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/news" },
   title: "Guides and news",
   description:
     "Practical guides for buying, renting and selling property and cars in Bangladesh, from Asset Index.",

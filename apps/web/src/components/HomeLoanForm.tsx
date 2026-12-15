@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Location } from "@/lib/api";
+import { trackConversion } from "@/lib/track";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
 const FIELD =
@@ -44,6 +45,7 @@ export function HomeLoanForm({ areas }: { areas: [string, Location[]][] }) {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw json;
+      trackConversion("home_loan_request");
       setDone(json.message ?? "Thanks. Our home loan team will call you.");
     } catch (err) {
       const x = err as { errors?: Errors; message?: string };

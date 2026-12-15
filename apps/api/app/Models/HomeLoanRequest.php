@@ -10,6 +10,11 @@ class HomeLoanRequest extends Model
 
     protected $fillable = [
         'user_id', 'location_id', 'name', 'phone', 'email', 'employment',
-        'monthly_income', 'property_price', 'loan_amount', 'status', 'notes',
+        'monthly_income', 'property_price', 'loan_amount', 'status', 'notes', 'follow_up_at',
     ];
+
+    protected function casts(): array
+    {
+        return ['follow_up_at' => 'datetime'];
+    }
 }

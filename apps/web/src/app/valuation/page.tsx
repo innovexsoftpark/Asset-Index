@@ -11,6 +11,7 @@ import {
 } from "@/lib/api";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/valuation" },
   title: "Property price estimate",
   description:
     "Get a free, instant price range for a flat, house, plot or commercial space in Bangladesh, based on the asking prices of similar listings on Asset Index.",
