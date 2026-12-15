@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { PhotoManager } from "@/components/PhotoManager";
 import type { CarMake, Location } from "@/lib/api";
+import { saveSession } from "@/lib/session";
 
 // Three-step posting form. It signs the person in (or creates an account),
 // then sends the listing to POST /listings. New listings start as "pending"
@@ -53,7 +55,9 @@ export function PostListingForm({
   });
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
-  const [done, setDone] = useState<string | null>(null);
+  const [done, setDone] = useState<{ slug: string; token: string } | null>(
+    null,
+  );
 
   const set = (k: string) => (e: { target: { value: string } }) =>
     setV((o) => ({ ...o, [k]: e.target.value }));
@@ -71,14 +75,15 @@ export function PostListingForm({
         <h2 className="text-xl font-semibold">Thanks, your ad is in.</h2>
         <p className="mt-2 text-sm">
           Our team checks every ad before it goes live, usually within one
-          working day. You can post another one any time.
+          working day. Add photos now, or later from My account.
         </p>
-        <p className="mt-4 text-sm text-subtle">Reference: {done}</p>
+        <h3 className="mt-6 mb-3 font-semibold">Photos</h3>
+        <PhotoManager slug={done.slug} token={done.token} />
         <Link
-          href="/"
-          className="mt-4 inline-block text-sm font-semibold text-brand"
+          href="/account"
+          className="mt-6 inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand"
         >
-          Back to the home page
+          Go to My account
         </Link>
       </div>
     );
@@ -161,7 +166,9 @@ export function PostListingForm({
         },
         auth.token,
       );
-      setDone(listing.data?.slug ?? "received");
+      // Keep them signed in, so they can add photos and manage the ad.
+      saveSession(auth.token, auth.user?.data ?? auth.user);
+      setDone({ slug: listing.data.slug, token: auth.token });
     } catch (err) {
       const e = err as { errors?: Errors; message?: string };
       setErrors(

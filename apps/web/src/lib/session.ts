@@ -59,3 +59,15 @@ export function clearSession() {
   }
   notify();
 }
+
+/** The current sign-in, read from this browser. null while signed out (and on the server). */
+export function parseSession(
+  raw: string | null,
+): { token: string; user: SessionUser } | null {
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}

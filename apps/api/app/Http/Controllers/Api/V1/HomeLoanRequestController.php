@@ -19,7 +19,9 @@ class HomeLoanRequestController extends Controller
             'email' => ['nullable', 'email', 'max:190'],
             'location_id' => ['nullable', 'exists:locations,id'],
             'employment' => ['required', Rule::in(HomeLoanRequest::EMPLOYMENT)],
+            'property_type' => ['nullable', Rule::in(HomeLoanRequest::PROPERTY_TYPES)],
             'monthly_income' => ['nullable', 'integer', 'min:0', 'max:100000000'],
+            'existing_emi' => ['nullable', 'integer', 'min:0', 'max:100000000'],
             'property_price' => ['nullable', 'integer', 'min:0', 'max:100000000000'],
             'loan_amount' => ['nullable', 'integer', 'min:0', 'max:100000000000'],
         ]);

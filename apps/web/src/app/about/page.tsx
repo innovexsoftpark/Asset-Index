@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About us",
   description:
     "Asset Index is a marketplace for land, flats, houses, commercial space and cars across Bangladesh.",
@@ -41,9 +44,40 @@ const PROMISES = [
   },
 ];
 
+const TOOLS = [
+  {
+    href: "/news",
+    title: "Property guide",
+    body: "Plain-language guides on land papers, renting a flat, land units and buying a used car.",
+  },
+  {
+    href: "/home-loan",
+    title: "Home loan",
+    body: "Work out your monthly instalment, see which banks offer home loans and ask us for a free call.",
+  },
+  {
+    href: "/valuation-tool",
+    title: "Price check",
+    body: "Get a rough idea of what a flat or plot is worth before you make or accept an offer.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
+      {/* Owner's banner, shown whole (not cropped) because it carries its own text. */}
+      <div className="w-full bg-surface">
+        <Image
+          src="/about/banner.jpg"
+          alt="Find your dream asset: a modern house, two cars and a plot of land marked out on green fields"
+          width={5158}
+          height={832}
+          priority
+          sizes="100vw"
+          className="h-auto w-full"
+        />
+      </div>
+
       <section className="bg-brand/10">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-14 sm:py-20">
           <span className="text-xs font-semibold uppercase tracking-wide text-brand">
@@ -60,9 +94,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-2">
-        <div>
-          <h2 className="text-xl font-semibold">Why we started</h2>
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:grid-cols-2 md:gap-12">
+        <div className="min-w-0">
+          <h2 className="text-2xl font-bold">Why Asset Index?</h2>
           <div className="mt-3 flex flex-col gap-3 text-subtle">
             <p>
               Looking for a place to live or a plot to buy usually means
@@ -78,26 +112,25 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <div>
-          <h2 className="text-xl font-semibold">What we promise</h2>
-          <ul className="mt-3 flex flex-col gap-3">
-            {PROMISES.map((p) => (
-              <li
-                key={p.title}
-                className="rounded-xl border border-line bg-surface p-4"
-              >
-                <h3 className="font-semibold">{p.title}</h3>
-                <p className="mt-1 text-sm text-subtle">{p.body}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+          <Image
+            src="/about/dhaka.jpg"
+            alt="Aerial view of Dhaka along Hatirjheel lake"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover object-[50%_35%]"
+          />
         </div>
       </section>
 
       <section className="border-y border-line bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="mb-6 text-xl font-semibold">What you can do here</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <h2 className="text-2xl font-bold">What you can do here</h2>
+          <p className="mt-2 max-w-2xl text-subtle">
+            Search, compare and contact the seller in one place. Every new
+            listing is checked by our team before it goes live.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {OFFER.map((o) => (
               <div
                 key={o.title}
@@ -108,6 +141,92 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+          <h3 className="mt-10 text-lg font-semibold">
+            Tools to help you decide
+          </h3>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {TOOLS.map((t) => (
+              <Link
+                key={t.href}
+                href={t.href}
+                className="group rounded-xl border border-line bg-background p-5 hover:border-brand"
+              >
+                <span className="font-semibold group-hover:text-brand">
+                  {t.title} <span aria-hidden="true">→</span>
+                </span>
+                <p className="mt-2 text-sm text-subtle">{t.body}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:grid-cols-2 md:gap-12">
+        <div className="relative order-last aspect-[16/10] overflow-hidden rounded-2xl md:order-first">
+          <Image
+            src="/about/living-room.jpg"
+            alt="A bright, furnished living room"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="min-w-0">
+          <h2 className="text-2xl font-bold">About your search</h2>
+          <div className="mt-3 flex flex-col gap-3 text-subtle">
+            <p>
+              Choose what you want (to buy, to rent, or a car), then narrow it
+              down by area, type, budget and size. Each listing shows the price and
+              the size in the unit people use locally: sqft, katha or
+              decimal.
+            </p>
+            <p>
+              When something fits, message the owner or agent, or book a visit,
+              straight from the listing. Not sure where to start, or selling
+              yourself? Call or message us and we will help.
+            </p>
+          </div>
+          <Link
+            href="/search?vertical=property&purpose=sale"
+            className="mt-5 inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand"
+          >
+            View all properties
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-2">
+        <h2 className="text-2xl font-bold">What we promise</h2>
+        <ul className="mt-4 grid gap-4 md:grid-cols-3">
+          {PROMISES.map((p) => (
+            <li
+              key={p.title}
+              className="rounded-xl border border-line bg-surface p-5"
+            >
+              <h3 className="font-semibold">{p.title}</h3>
+              <p className="mt-1 text-sm text-subtle">{p.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 pt-12 md:grid-cols-2">
+        <div>
+          <h2 className="text-xl font-semibold">Who we are</h2>
+          <p className="mt-3 text-subtle">
+            Asset Index is built and run by Innovex Softpark. We look after the
+            website, review new listings and answer questions from buyers,
+            tenants and sellers.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-xl font-semibold">Your safety comes first</h2>
+          <p className="mt-3 text-subtle">
+            Always see a property or car in person before you pay anything.
+            Asset Index never asks you for a booking fee or deposit by phone. If
+            someone uses our name to ask you for money, please call or email us
+            using the contact details below.
+          </p>
         </div>
       </section>
 
@@ -127,6 +246,19 @@ export default function AboutPage() {
               className="mt-1 font-semibold text-brand"
             >
               01971-871496
+            </a>
+          </div>
+          <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
+            <span className="text-xs font-medium uppercase tracking-wide text-subtle">
+              WhatsApp
+            </span>
+            <a
+              href="https://wa.me/8801977179498"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 font-semibold text-brand"
+            >
+              01977-179498
             </a>
           </div>
           <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
@@ -179,6 +311,16 @@ export default function AboutPage() {
               Watch on YouTube
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-10">
+        <div className="max-w-2xl rounded-2xl border border-line bg-surface p-6">
+          <h3 className="text-lg font-semibold">Or send us a message</h3>
+          <p className="mt-1 mb-4 text-sm text-subtle">
+            Leave your number and we will call you back.
+          </p>
+          <ContactForm />
         </div>
       </section>
 

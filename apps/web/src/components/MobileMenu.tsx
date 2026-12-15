@@ -3,12 +3,18 @@
 import Link from "next/link";
 import { useRef } from "react";
 
+export type NavLink = {
+  href: string;
+  label: string;
+  children?: { href: string; label: string }[];
+};
+
 // Phone menu. Built on <details> so it opens even before the page's script
 // loads; tapping a link closes it again.
 export function MobileMenu({
   links,
 }: {
-  links: { href: string; label: string }[];
+  links: NavLink[];
 }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const close = () => ref.current?.removeAttribute("open");
@@ -44,6 +50,21 @@ export function MobileMenu({
               >
                 {l.label}
               </Link>
+              {l.children && (
+                <ul className="-mt-1 mb-2 grid border-l-2 border-line pl-4">
+                  {l.children.map((c) => (
+                    <li key={c.href}>
+                      <Link
+                        href={c.href}
+                        onClick={close}
+                        className="block py-2 text-[15px] text-subtle hover:text-brand"
+                      >
+                        {c.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>

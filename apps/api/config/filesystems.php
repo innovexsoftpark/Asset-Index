@@ -28,6 +28,13 @@ return [
     |
     */
 
+    /*
+    | Disk for listing photos. "public" keeps them in storage/app/public (run
+    | `php artisan storage:link` once); "s3" sends them to S3 or MinIO.
+    */
+
+    'media_disk' => env('MEDIA_DISK', 'public'),
+
     'disks' => [
 
         'local' => [

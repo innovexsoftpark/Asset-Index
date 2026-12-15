@@ -26,4 +26,23 @@ class HomeLoanRequestTest extends TestCase
             ->assertJsonValidationErrors(['phone', 'employment']);
         $this->assertSame(0, HomeLoanRequest::count());
     }
+
+    public function test_property_type_and_current_emis_are_saved(): void
+    {
+        $this->postJson('/api/v1/home-loan-requests', [
+            'name' => 'Rahim Uddin', 'phone' => '01712345678', 'employment' => 'abroad',
+            'property_type' => 'flat', 'existing_emi' => 15000,
+        ])->assertCreated();
+
+        $r = HomeLoanRequest::sole();
+        $this->assertSame('flat', $r->property_type);
+        $this->assertSame(15000, (int) $r->existing_emi);
+    }
+
+    public function test_it_rejects_an_unknown_property_type(): void
+    {
+        $this->postJson('/api/v1/home-loan-requests', [
+            'name' => 'Rahim', 'phone' => '01712345678', 'employment' => 'salaried', 'property_type' => 'boat',
+        ])->assertJsonValidationErrors(['property_type']);
+    }
 }

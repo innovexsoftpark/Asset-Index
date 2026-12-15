@@ -66,4 +66,33 @@ class AuthController extends Controller
     {
         return new UserResource($request->user());
     }
+
+    /** The user changes their own name, phone, or role (buyer, seller, agent; never admin). */
+    public function updateMe(Request $request): UserResource
+    {
+        $user = $request->user();
+        $data = $request->validate([
+            'name' => ['sometimes', 'required', 'string', 'max:120'],
+            'phone' => ['sometimes', 'nullable', 'string', 'regex:/^(\+?880|0)1[3-9]\d{8}$/'],
+            'role' => [Rule::prohibitedIf($user->isAdmin()), 'sometimes', Rule::in(User::SELF_SERVICE_ROLES)],
+        ]);
+        $user->update($data);
+
+        return new UserResource($user);
+    }
+
+    /** Changing the password signs out every other device. */
+    public function updatePassword(Request $request): JsonResponse
+    {
+        $request->validate([
+            'current_password' => ['required', 'string', 'current_password:sanctum'],
+            'password' => ['required', 'string', 'min:8', 'confirmed', 'different:current_password'],
+        ]);
+
+        $user = $request->user();
+        $user->update(['password' => $request->input('password')]);
+        $user->tokens()->where('id', '!=', $user->currentAccessToken()->id)->delete();
+
+        return response()->json(['message' => 'Password changed.']);
+    }
 }
