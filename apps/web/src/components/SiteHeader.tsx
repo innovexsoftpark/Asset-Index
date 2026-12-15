@@ -22,15 +22,15 @@ const MOBILE_NAV = [
 export function SiteHeader() {
   return (
     <header className="relative border-b border-line bg-surface">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4 lg:h-24">
+      <div className="mx-auto flex h-28 max-w-6xl items-center justify-between gap-4 px-4 lg:h-36">
         <Link href="/" className="flex shrink-0 items-center">
           <Image
             src="/logo-stacked.png"
             alt="Asset Index home"
-            width={454}
-            height={400}
+            width={463}
+            height={480}
             priority
-            className="h-16 w-auto lg:h-20"
+            className="h-24 w-auto rounded-md lg:h-30"
           />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
@@ -64,45 +64,5 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
-  );
-}
-
-export function SiteFooter() {
-  return (
-    <footer className="mt-auto border-t border-line bg-surface">
-      <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-subtle">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <span>
-            © Asset Index. Land, flats, houses and cars across Bangladesh.
-          </span>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <a href="tel:+8801971871496" className="hover:text-brand">
-              01971-871496
-            </a>
-            <a
-              href="mailto:info.assetindex@gmail.com"
-              className="hover:text-brand"
-            >
-              info.assetindex@gmail.com
-            </a>
-            <Link href="/home-loan" className="hover:text-brand">
-              Home loan
-            </Link>
-            <Link href="/valuation" className="hover:text-brand">
-              Price check
-            </Link>
-            <Link href="/news" className="hover:text-brand">
-              Guides
-            </Link>
-            <Link href="/about" className="hover:text-brand">
-              About us
-            </Link>
-            <Link href="/advertise" className="hover:text-brand">
-              Advertise with us
-            </Link>
-          </div>
-        </div>
-      </div>
-    </footer>
   );
 }

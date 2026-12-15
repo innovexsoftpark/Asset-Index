@@ -30,7 +30,35 @@ export default async function Home() {
 
   return (
     <>
-      <section className="bg-brand/10">
+      {/* First screen: the 25-second promo reel fills the viewport. Phones in
+          portrait get the vertical cut so the text in the video is not cropped. */}
+      <section className="relative h-[calc(100svh-113px)] w-full lg:h-[calc(100svh-145px)] overflow-hidden bg-black">
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          poster="/videos/promo-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="Short video about Asset Index: buy, sell or rent flats, houses, land and commercial space, buy and sell cars, and post a free ad."
+        >
+          <source
+            src="/videos/asset-index-promo-vertical.mp4"
+            type="video/mp4"
+            media="(orientation: portrait)"
+          />
+          <source src="/videos/asset-index-promo-web.mp4" type="video/mp4" />
+        </video>
+        <a
+          href="#search"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-white/90 px-5 py-2.5 text-sm font-semibold text-[#0f1a12] shadow-lg hover:bg-white"
+        >
+          Start searching ↓
+        </a>
+      </section>
+
+      <section id="search" className="bg-brand/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-16 text-center">
           <h1 className="max-w-2xl text-3xl font-bold sm:text-4xl">
             Find your next home, plot or car in Bangladesh
