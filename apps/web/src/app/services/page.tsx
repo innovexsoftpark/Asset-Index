@@ -136,7 +136,7 @@ const SERVICES: Service[] = [
       "Message the seller to arrange a look and a test drive.",
     ],
     note: "Cars on Asset Index are for sale only.",
-    cta: { href: "/search?vertical=car", label: "Browse cars for sale" },
+    cta: { href: "/cars", label: "Browse cars for sale" },
   },
   {
     id: "advertise",

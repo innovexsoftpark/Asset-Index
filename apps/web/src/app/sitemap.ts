@@ -14,6 +14,7 @@ const PAGES: [string, number][] = [
   ["/real-estate-solutions", 0.6],
   ["/news", 0.6],
   ["/advertise", 0.5],
+  ["/cars", 0.8],
   ["/services", 0.5],
   ["/about", 0.5],
   ["/area-guides", 0.5],

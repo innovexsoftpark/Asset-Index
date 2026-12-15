@@ -26,7 +26,7 @@ const NAV: NavLink[] = [
     children: BUY_MENU,
   },
   { href: "/search?vertical=property&purpose=rent", label: "Rent" },
-  { href: "/search?vertical=car", label: "Cars" },
+  { href: "/cars", label: "Cars" },
   { href: "/home-loan", label: "Home loan" },
   { href: "/services", label: "Services" },
   { href: "/advertise", label: "Advertise" },

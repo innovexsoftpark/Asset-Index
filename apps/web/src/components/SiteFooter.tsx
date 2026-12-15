@@ -30,7 +30,7 @@ const COLUMNS = [
   {
     title: "Cars",
     links: [
-      { href: "/search?vertical=car", label: "Cars for sale" },
+      { href: "/cars", label: "Cars for sale" },
       { href: "/post-property", label: "Sell your car" },
       { href: "/news/used-car-checklist", label: "Used car checklist" },
     ],
