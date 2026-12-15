@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Sms\Automations;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -22,9 +23,20 @@ class AuthController extends Controller
             'phone' => ['nullable', 'string', 'regex:/^(\+?880|0)1[3-9]\d{8}$/'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'role' => ['nullable', Rule::in(User::SELF_SERVICE_ROLES)],
+            'sms_consent' => ['sometimes', 'boolean'],
         ]);
 
+        $consent = (bool) ($data['sms_consent'] ?? false);
+        unset($data['sms_consent']);
         $user = User::create([...$data, 'role' => $data['role'] ?? User::ROLE_BUYER]);
+        if ($user->phone) {
+            app(Automations::class)->fire($user->role === User::ROLE_AGENT ? 'agent.registered' : 'user.registered', $user, [
+                'phone' => $user->phone, 'name' => $user->name, 'email' => $user->email, 'consent' => $consent, 'ip' => $request->ip(),
+                'contact_fields' => ['category' => match ($user->role) {
+                    User::ROLE_AGENT => 'agent', User::ROLE_SELLER => 'property_owner', default => 'customer',
+                }],
+            ]);
+        }
 
         return response()->json([
             'user' => new UserResource($user),

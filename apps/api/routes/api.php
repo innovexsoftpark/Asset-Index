@@ -5,6 +5,16 @@ use App\Http\Controllers\Api\V1\Admin\BranchController;
 use App\Http\Controllers\Api\V1\Admin\CrmController;
 use App\Http\Controllers\Api\V1\Admin\ModerationController;
 use App\Http\Controllers\Api\V1\Admin\RoleController;
+use App\Http\Controllers\Api\V1\Admin\Sms\SmsAutomationController;
+use App\Http\Controllers\Api\V1\Admin\Sms\SmsCampaignController;
+use App\Http\Controllers\Api\V1\Admin\Sms\SmsContactController;
+use App\Http\Controllers\Api\V1\Admin\Sms\SmsDashboardController;
+use App\Http\Controllers\Api\V1\Admin\Sms\SmsDirectController;
+use App\Http\Controllers\Api\V1\Admin\Sms\SmsGatewayController;
+use App\Http\Controllers\Api\V1\Admin\Sms\SmsGroupController;
+use App\Http\Controllers\Api\V1\Admin\Sms\SmsReportController;
+use App\Http\Controllers\Api\V1\Admin\Sms\SmsSuppressionController;
+use App\Http\Controllers\Api\V1\Admin\Sms\SmsTemplateController;
 use App\Http\Controllers\Api\V1\Admin\StaffController;
 use App\Http\Controllers\Api\V1\Admin\UserController;
 use App\Http\Controllers\Api\V1\AuthController;
@@ -20,6 +30,7 @@ use App\Http\Controllers\Api\V1\MyInquiryController;
 use App\Http\Controllers\Api\V1\NewsletterController;
 use App\Http\Controllers\Api\V1\ReportController;
 use App\Http\Controllers\Api\V1\SavedSearchController;
+use App\Http\Controllers\Api\V1\Sms\SmsWebhookController;
 use App\Http\Controllers\Api\V1\ValuationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +53,12 @@ Route::prefix('v1')->group(function () {
     Route::post('newsletter', [NewsletterController::class, 'store'])->middleware('throttle:5,1,newsletter');
     Route::post('listings/{slug}/inquiries', [InquiryController::class, 'store'])->middleware('throttle:5,1');
     Route::post('listings/{slug}/reports', [ReportController::class, 'store'])->middleware('throttle:5,1,reports');
+
+    // Called by the SMS provider. Each call must carry ?token=SMS_WEBHOOK_TOKEN.
+    Route::middleware('throttle:120,1')->prefix('sms/webhooks/{provider}')->group(function () {
+        Route::post('delivery', [SmsWebhookController::class, 'delivery']);
+        Route::post('inbound', [SmsWebhookController::class, 'inbound']);
+    });
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('auth/logout', [AuthController::class, 'logout']);
@@ -107,6 +124,85 @@ Route::prefix('v1')->group(function () {
             Route::patch('staff/{user}', [StaffController::class, 'update'])->middleware('permission:staff.manage');
 
             Route::get('audit-logs', [AuditLogController::class, 'index'])->middleware('permission:audit.view');
+        });
+
+        // Bulk SMS. Branch limits are applied inside the controllers.
+        Route::prefix('admin/sms')->group(function () {
+            Route::middleware('permission:sms.view')->group(function () {
+                Route::get('dashboard', SmsDashboardController::class);
+                Route::get('contacts', [SmsContactController::class, 'index']);
+                Route::get('contacts/duplicates', [SmsContactController::class, 'duplicates']);
+                Route::get('contacts/{contact}', [SmsContactController::class, 'show'])->whereNumber('contact');
+                Route::get('groups', [SmsGroupController::class, 'index']);
+                Route::get('templates', [SmsTemplateController::class, 'index']);
+                Route::post('templates/preview', [SmsTemplateController::class, 'preview']);
+                Route::get('campaigns', [SmsCampaignController::class, 'index']);
+                Route::get('campaigns/{campaign}', [SmsCampaignController::class, 'show'])->whereNumber('campaign');
+                Route::get('campaigns/{campaign}/progress', [SmsCampaignController::class, 'progress'])->whereNumber('campaign');
+                Route::get('automations', [SmsAutomationController::class, 'index']);
+                Route::get('suppressions', [SmsSuppressionController::class, 'index']);
+            });
+
+            Route::middleware('permission:sms.contacts.manage')->group(function () {
+                Route::post('contacts', [SmsContactController::class, 'store']);
+                Route::get('contacts/export', [SmsContactController::class, 'export']);
+                Route::post('contacts/import', [SmsContactController::class, 'import']);
+                Route::post('contacts/import-crm', [SmsContactController::class, 'importCrm']);
+                Route::patch('contacts/{contact}', [SmsContactController::class, 'update'])->whereNumber('contact');
+                Route::delete('contacts/{contact}', [SmsContactController::class, 'destroy'])->whereNumber('contact');
+                Route::post('contacts/{contact}/consent', [SmsContactController::class, 'consent'])->whereNumber('contact');
+                Route::post('groups', [SmsGroupController::class, 'store']);
+                Route::patch('groups/{group}', [SmsGroupController::class, 'update']);
+                Route::delete('groups/{group}', [SmsGroupController::class, 'destroy']);
+                Route::post('groups/{group}/members', [SmsGroupController::class, 'members']);
+                Route::post('suppressions', [SmsSuppressionController::class, 'store']);
+                Route::delete('suppressions/{suppression}', [SmsSuppressionController::class, 'destroy']);
+            });
+
+            Route::middleware('permission:sms.campaigns.create')->group(function () {
+                Route::post('templates', [SmsTemplateController::class, 'store']);
+                Route::patch('templates/{template}', [SmsTemplateController::class, 'update']);
+                Route::delete('templates/{template}', [SmsTemplateController::class, 'destroy']);
+                Route::post('campaigns', [SmsCampaignController::class, 'store']);
+                Route::post('campaigns/estimate', [SmsCampaignController::class, 'estimate']);
+                Route::patch('campaigns/{campaign}', [SmsCampaignController::class, 'update'])->whereNumber('campaign');
+                Route::delete('campaigns/{campaign}', [SmsCampaignController::class, 'destroy'])->whereNumber('campaign');
+                Route::post('campaigns/{campaign}/test', [SmsCampaignController::class, 'test'])->whereNumber('campaign')->middleware('throttle:10,1');
+                Route::post('campaigns/{campaign}/submit', [SmsCampaignController::class, 'submit'])->whereNumber('campaign');
+                // Creator or approver; checked in the controller.
+                Route::post('campaigns/{campaign}/send', [SmsCampaignController::class, 'send'])->whereNumber('campaign');
+            });
+
+            Route::middleware('permission:sms.campaigns.approve')->group(function () {
+                Route::post('campaigns/{campaign}/approve', [SmsCampaignController::class, 'approve'])->whereNumber('campaign');
+                Route::post('campaigns/{campaign}/reject', [SmsCampaignController::class, 'reject'])->whereNumber('campaign');
+                Route::post('campaigns/{campaign}/pause', [SmsCampaignController::class, 'pause'])->whereNumber('campaign');
+                Route::post('campaigns/{campaign}/resume', [SmsCampaignController::class, 'resume'])->whereNumber('campaign');
+                Route::post('campaigns/{campaign}/cancel', [SmsCampaignController::class, 'cancel'])->whereNumber('campaign');
+            });
+
+            Route::post('send', SmsDirectController::class)->middleware(['permission:sms.send.direct', 'throttle:30,1']);
+
+            Route::middleware('permission:sms.templates.approve')->group(function () {
+                Route::post('templates/{template}/approve', [SmsTemplateController::class, 'approve']);
+                Route::patch('automations/{automation}', [SmsAutomationController::class, 'update']);
+            });
+
+            Route::middleware('permission:sms.gateway.manage')->group(function () {
+                Route::get('gateway', [SmsGatewayController::class, 'index']);
+                Route::patch('gateway/providers/{provider}', [SmsGatewayController::class, 'update']);
+                Route::put('gateway/providers/{provider}/settings', [SmsGatewayController::class, 'settings']);
+                Route::post('gateway/providers/{provider}/test', [SmsGatewayController::class, 'test'])->middleware('throttle:10,1');
+                Route::post('gateway/providers/{provider}/senders', [SmsGatewayController::class, 'storeSender']);
+                Route::patch('gateway/senders/{sender}', [SmsGatewayController::class, 'updateSender']);
+                Route::delete('gateway/senders/{sender}', [SmsGatewayController::class, 'destroySender']);
+                Route::post('gateway/balance', [SmsGatewayController::class, 'storeBalance']);
+            });
+
+            Route::middleware('permission:sms.reports.view')->group(function () {
+                Route::get('gateway/balance', [SmsGatewayController::class, 'balance']);
+                Route::get('reports/{type}', SmsReportController::class);
+            });
         });
 
         Route::prefix('admin/crm')->group(function () {

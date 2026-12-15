@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\Lead;
+use App\Sms\Automations;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -21,9 +22,18 @@ class LeadController extends Controller
             'role' => ['nullable', Rule::in(Lead::ROLES)],
             'volume' => ['nullable', Rule::in(['1', '2-10', '11-50', '50+'])],
             'message' => ['nullable', 'string', 'max:2000'],
+            'sms_consent' => ['sometimes', 'boolean'],
         ]);
 
-        Lead::create($data);
+        $consent = (bool) ($data['sms_consent'] ?? false);
+        unset($data['sms_consent']);
+        $lead = Lead::create($data);
+        app(Automations::class)->fire('lead.created', $lead, [
+            'phone' => $lead->phone, 'name' => $lead->name, 'email' => $lead->email, 'consent' => $consent, 'ip' => $request->ip(),
+            'contact_fields' => ['category' => match ($lead->role) {
+                'owner' => 'property_owner', 'agent' => 'agent', 'dealer' => 'car_dealer', default => null,
+            }],
+        ]);
 
         return response()->json(['message' => 'Thanks. Our team will call you.'], 201);
     }

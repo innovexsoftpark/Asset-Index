@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* dark: utilities follow the same rule as the colour tokens below. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
+}
+
 /* Asset Index design tokens. Brand green matches the dark green of the logo. */
 :root {
   --background: #f6f7f5;
@@ -12,8 +24,9 @@
   --on-brand: #ffffff;
 }
 
+/* Dark follows the system, unless a page sets data-theme on <html>. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --background: #0f1311;
     --foreground: #e8ece9;
     --surface: #171c19;
@@ -22,6 +35,25 @@
     --subtle: #9aa59e;
     --brand: #5cc63a;
     --on-brand: #0b120e;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --background: #0f1311;
+  --foreground: #e8ece9;
+  --surface: #171c19;
+  --muted: #222924;
+  --line: #2e3631;
+  --subtle: #9aa59e;
+  --brand: #5cc63a;
+  --on-brand: #0b120e;
+  color-scheme: dark;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
   }
 }
 
