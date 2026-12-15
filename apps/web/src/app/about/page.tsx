@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
+import { OfficeAddress } from "@/components/OfficeAddress";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -271,6 +272,14 @@ export default function AboutPage() {
             >
               info.assetindex@gmail.com
             </a>
+          </div>
+          <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
+            <span className="text-xs font-medium uppercase tracking-wide text-subtle">
+              Office
+            </span>
+            <span className="mt-1 font-semibold text-brand">
+              <OfficeAddress />
+            </span>
           </div>
           <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
             <span className="text-xs font-medium uppercase tracking-wide text-subtle">

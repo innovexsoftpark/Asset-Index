@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { FOOTER_GUIDES, getAreaGuide } from "@/lib/areaGuides";
+import { OfficeAddress } from "@/components/OfficeAddress";
 
 // Footer link columns. Every link points at a page that exists today.
 const COLUMNS = [
@@ -203,7 +204,12 @@ export function SiteFooter() {
               </li>
               <li className="flex gap-3">
                 <LineIcon d={ICON.pin} />
-                <span>Serving buyers and sellers across Bangladesh</span>
+                <span>
+                  <span className="font-medium text-white">
+                    <OfficeAddress />
+                  </span>
+                  <span className="block text-xs text-[#7d8a82]">Our office</span>
+                </span>
               </li>
             </ul>
           </div>
