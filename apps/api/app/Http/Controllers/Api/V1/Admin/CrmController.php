@@ -32,7 +32,7 @@ class CrmController extends Controller
 
     public function summary(Request $request): JsonResponse
     {
-        $this->authorizeAdmin($request);
+        $this->authorizeCrm($request, 'crm.view');
         $weekAgo = now()->subDays(7);
 
         $kinds = [];
@@ -58,7 +58,7 @@ class CrmController extends Controller
 
     public function index(Request $request, string $kind): JsonResponse
     {
-        $this->authorizeAdmin($request);
+        $this->authorizeCrm($request, 'crm.view');
         $model = self::KINDS[$kind] ?? abort(404);
         $filters = $request->validate([
             'status' => ['nullable', Rule::in(Lead::STATUSES)],
@@ -81,7 +81,7 @@ class CrmController extends Controller
 
     public function update(Request $request, string $kind, int $id): JsonResponse
     {
-        $this->authorizeAdmin($request);
+        $this->authorizeCrm($request, 'crm.manage');
         $model = self::KINDS[$kind] ?? abort(404);
         $record = $model::findOrFail($id);
 
@@ -90,7 +90,7 @@ class CrmController extends Controller
             'notes' => ['sometimes', 'nullable', 'string', 'max:5000'],
             'follow_up_at' => ['sometimes', 'nullable', 'date'],
             'deal_value' => ['sometimes', 'nullable', 'integer', 'min:0', 'max:100000000000'],
-            'assigned_to' => ['sometimes', 'nullable', Rule::exists('users', 'id')->where('role', User::ROLE_ADMIN)],
+            'assigned_to' => ['sometimes', 'nullable', Rule::in(User::withPermission('crm.manage')->pluck('id')->all())],
         ]);
 
         $before = $record->only(['status', 'assigned_to']);
@@ -114,7 +114,7 @@ class CrmController extends Controller
      */
     public function pipeline(Request $request): JsonResponse
     {
-        $this->authorizeAdmin($request);
+        $this->authorizeCrm($request, 'crm.view');
         $since = now()->subDays(90);
 
         $lastActivity = CrmActivity::query()
@@ -146,13 +146,13 @@ class CrmController extends Controller
         return response()->json([
             'stages' => $stages,
             'cards' => $cards->sortByDesc('score')->values(),
-            'team' => User::where('role', User::ROLE_ADMIN)->orderBy('name')->get(['id', 'name']),
+            'team' => User::withPermission('crm.manage')->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
     public function activities(Request $request, string $kind, int $id): JsonResponse
     {
-        $this->authorizeAdmin($request);
+        $this->authorizeCrm($request, 'crm.view');
         (self::KINDS[$kind] ?? abort(404))::findOrFail($id);
 
         return response()->json(
@@ -164,7 +164,7 @@ class CrmController extends Controller
 
     public function storeActivity(Request $request, string $kind, int $id): JsonResponse
     {
-        $this->authorizeAdmin($request);
+        $this->authorizeCrm($request, 'crm.manage');
         (self::KINDS[$kind] ?? abort(404))::findOrFail($id);
         $data = $request->validate([
             'type' => ['required', Rule::in(CrmActivity::MANUAL_TYPES)],
@@ -263,5 +263,11 @@ class CrmController extends Controller
         return $query->whereNotIn('status', ['won', 'lost'])
             ->whereNotNull('follow_up_at')
             ->where('follow_up_at', '<=', now()->endOfDay());
+    }
+
+    /** Admins, and staff whose roles grant $key (crm.view to read, crm.manage to change). */
+    private function authorizeCrm(Request $request, string $key): void
+    {
+        abort_unless($request->user()?->hasPermission($key), 403, 'You do not have access to the CRM.');
     }
 }

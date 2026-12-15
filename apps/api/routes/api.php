@@ -1,7 +1,11 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\AuditLogController;
+use App\Http\Controllers\Api\V1\Admin\BranchController;
 use App\Http\Controllers\Api\V1\Admin\CrmController;
 use App\Http\Controllers\Api\V1\Admin\ModerationController;
+use App\Http\Controllers\Api\V1\Admin\RoleController;
+use App\Http\Controllers\Api\V1\Admin\StaffController;
 use App\Http\Controllers\Api\V1\Admin\UserController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CarMakeController;
@@ -17,6 +21,7 @@ use App\Http\Controllers\Api\V1\NewsletterController;
 use App\Http\Controllers\Api\V1\ReportController;
 use App\Http\Controllers\Api\V1\SavedSearchController;
 use App\Http\Controllers\Api\V1\ValuationController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -73,6 +78,35 @@ Route::prefix('v1')->group(function () {
             Route::patch('reports/{id}', [ModerationController::class, 'updateReport'])->whereNumber('id');
             Route::get('users', [UserController::class, 'index']);
             Route::patch('users/{id}', [UserController::class, 'update'])->whereNumber('id');
+        });
+
+        Route::get('me/permissions', fn (Request $r) => [
+            'permissions' => $r->user()->permissionKeys(),
+            'roles' => $r->user()->roles()->pluck('name'),
+        ]);
+
+        // Organisation and access (Phase 1). Each route needs its permission.
+        Route::prefix('admin')->group(function () {
+            Route::get('branches', [BranchController::class, 'index'])->middleware('permission:branches.view');
+            Route::middleware('permission:branches.manage')->group(function () {
+                Route::post('branches', [BranchController::class, 'store']);
+                Route::patch('branches/{branch}', [BranchController::class, 'update']);
+                Route::post('branches/{branch}/departments', [BranchController::class, 'storeDepartment']);
+                Route::patch('departments/{department}', [BranchController::class, 'updateDepartment']);
+                Route::delete('departments/{department}', [BranchController::class, 'destroyDepartment']);
+            });
+
+            Route::get('roles', [RoleController::class, 'index'])->middleware('permission:staff.view');
+            Route::middleware('permission:roles.manage')->group(function () {
+                Route::post('roles', [RoleController::class, 'store']);
+                Route::patch('roles/{role}', [RoleController::class, 'update']);
+                Route::delete('roles/{role}', [RoleController::class, 'destroy']);
+            });
+
+            Route::get('staff', [StaffController::class, 'index'])->middleware('permission:staff.view');
+            Route::patch('staff/{user}', [StaffController::class, 'update'])->middleware('permission:staff.manage');
+
+            Route::get('audit-logs', [AuditLogController::class, 'index'])->middleware('permission:audit.view');
         });
 
         Route::prefix('admin/crm')->group(function () {
