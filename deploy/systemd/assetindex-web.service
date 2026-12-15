@@ -1,0 +1,17 @@
+# Asset Index website (Next.js). Install: see docs/deploy-vps.md
+[Unit]
+Description=Asset Index website (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/assetindex/apps/web
+Environment=NODE_ENV=production
+# Listen only on this server; nginx forwards visitors to it.
+ExecStart=/usr/bin/npm run start -- -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

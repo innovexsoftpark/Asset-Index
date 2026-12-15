@@ -34,6 +34,10 @@ npm run dev
 
 Demo seller account (local only): `demo.seller@propertybd.test` / `password`.
 
+## Go live on a VPS
+
+Step-by-step guide (Bengali): [docs/deploy-vps.md](docs/deploy-vps.md). Server files are in `deploy/`.
+
 ## API (v1)
 
 All routes are under `/api/v1` and return JSON.

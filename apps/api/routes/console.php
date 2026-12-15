@@ -19,6 +19,24 @@ Artisan::command('inspire', function () {
  * SMS module. The scheduler must run every minute on the server
  * (cron: * * * * * php artisan schedule:run) together with a queue worker.
  */
+/*
+ * Make an existing account an admin, e.g. the owner's own account after the
+ * first deploy:  php artisan user:make-admin owner@example.com
+ * The person must register on the website first.
+ */
+Artisan::command('user:make-admin {email}', function (string $email) {
+    $user = User::where('email', strtolower(trim($email)))->first();
+    if (! $user) {
+        $this->error('No account with that email. Register on the website first.');
+
+        return 1;
+    }
+    $user->update(['role' => User::ROLE_ADMIN]);
+    $this->info("{$user->email} is now an admin.");
+
+    return 0;
+})->purpose('Give an existing account full admin access');
+
 Artisan::command('sms:start-scheduled', function () {
     $due = SmsCampaign::where('status', 'scheduled')->where('scheduled_at', '<=', now())->pluck('id');
     foreach ($due as $id) {

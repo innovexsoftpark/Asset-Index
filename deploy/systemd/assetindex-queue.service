@@ -1,0 +1,15 @@
+# Asset Index background jobs (SMS sending and other queued work).
+[Unit]
+Description=Asset Index queue worker (Laravel)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/assetindex/apps/api
+ExecStart=/usr/bin/php artisan queue:work --sleep=3 --tries=3 --max-time=3600
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
