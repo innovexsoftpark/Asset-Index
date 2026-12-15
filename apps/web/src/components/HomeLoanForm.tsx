@@ -37,6 +37,8 @@ export function HomeLoanForm({ areas }: { areas: [string, Location[]][] }) {
           phone: f.get("phone"),
           email: f.get("email") || null,
           location_id: num("location_id"),
+          property_type: f.get("property_type") || null,
+          existing_emi: num("existing_emi"),
           employment: f.get("employment"),
           monthly_income: num("monthly_income"),
           property_price: num("property_price"),
@@ -135,6 +137,17 @@ export function HomeLoanForm({ areas }: { areas: [string, Location[]][] }) {
         </select>
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
+        What are you buying?
+        <select name="property_type" className={FIELD} defaultValue="">
+          <option value="">Not decided yet</option>
+          <option value="flat">A flat</option>
+          <option value="house">A house</option>
+          <option value="plot">A plot of land</option>
+          <option value="construction">Building on my own land</option>
+          <option value="commercial">Commercial space</option>
+        </select>
+      </label>
+      <label className="flex flex-col gap-1 text-sm font-medium">
         Work
         <select name="employment" className={FIELD} defaultValue="salaried">
           <option value="salaried">Salaried job</option>
@@ -148,6 +161,10 @@ export function HomeLoanForm({ areas }: { areas: [string, Location[]][] }) {
       <label className="flex flex-col gap-1 text-sm font-medium">
         Monthly income (৳, optional)
         <input name="monthly_income" type="number" min={0} className={FIELD} />
+      </label>
+      <label className="flex flex-col gap-1 text-sm font-medium">
+        Loan instalments you pay now (৳ a month, optional)
+        <input name="existing_emi" type="number" min={0} className={FIELD} />
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
         Property price (৳, optional)

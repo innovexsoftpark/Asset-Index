@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { EmiCalculator } from "@/components/EmiCalculator";
+import { HomeLoanBanks } from "@/components/HomeLoanBanks";
 import { HomeLoanForm } from "@/components/HomeLoanForm";
 import { getLocations, groupAreas } from "@/lib/api";
 
@@ -24,6 +26,42 @@ const STEPS = [
     title: "Apply with your bank",
     body: "You choose a lender and apply. We help you get the papers ready, and the bank makes the decision.",
   },
+];
+
+const KINDS = [
+  {
+    title: "Buying a ready flat",
+    body: "The most common home loan: the bank pays the seller, and you repay the bank every month.",
+  },
+  {
+    title: "Buying a flat still being built",
+    body: "The bank usually pays the developer in stages as the building goes up.",
+  },
+  {
+    title: "Buying land or a plot",
+    body: "Some banks lend for a plot, often on stricter terms than for a flat.",
+  },
+  {
+    title: "Building on your own land",
+    body: "Money released in parts as the work progresses, checked against the approved plan.",
+  },
+  {
+    title: "Repairs or an extension",
+    body: "A smaller loan to renovate, add a floor or finish a home you already own.",
+  },
+  {
+    title: "Moving your loan to another bank",
+    body: "Often called a takeover: a new bank pays off your old loan, usually for better terms.",
+  },
+];
+
+const CHECKS = [
+  "Your age, and how many years are left until you retire",
+  "Your income, and how long you have had it",
+  "Loan instalments you already pay each month",
+  "Your bank statements and tax records",
+  "Clean papers for the property: deed, mutation, tax receipts and approved plan",
+  "How much you can pay yourself as the down payment",
 ];
 
 const FAQ = [
@@ -58,6 +96,18 @@ export default async function HomeLoanPage() {
 
   return (
     <>
+      {/* Photo supplied by the owner, shown right under the header. */}
+      <div className="relative aspect-[4/3] w-full bg-surface sm:aspect-[16/8] lg:aspect-[16/6] lg:max-h-[560px]">
+        <Image
+          src="/home-loan/hero.jpg"
+          alt="A newly married couple smiling outside their family home"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[45%_40%]"
+        />
+      </div>
+
       <section className="border-b border-line bg-surface">
         <div className="mx-auto grid max-w-6xl gap-4 px-4 py-10 md:py-14">
           <p className="text-sm font-semibold uppercase tracking-wide text-brand">
@@ -83,6 +133,12 @@ export default async function HomeLoanPage() {
             >
               Calculate EMI
             </a>
+            <a
+              href="#banks"
+              className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold"
+            >
+              See banks
+            </a>
           </div>
         </div>
       </section>
@@ -93,6 +149,20 @@ export default async function HomeLoanPage() {
       >
         <h2 className="mb-4 text-2xl font-bold">EMI calculator</h2>
         <EmiCalculator />
+      </section>
+
+      <section
+        id="banks"
+        className="mx-auto max-w-6xl scroll-mt-20 px-4 py-6"
+      >
+        <h2 className="text-2xl font-bold">Banks that offer home loans</h2>
+        <p className="mb-5 mt-1 max-w-3xl text-sm text-subtle">
+          These banks offer home loans in Bangladesh. Rates, terms and the
+          maximum term change often and depend on you and the property, so we
+          do not list numbers here. Ask us and we will help you compare current
+          offers. Asset Index is not a bank and does not lend money.
+        </p>
+        <HomeLoanBanks />
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-6">
@@ -111,6 +181,38 @@ export default async function HomeLoanPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-6">
+        <h2 className="mb-4 text-2xl font-bold">Kinds of home loan</h2>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {KINDS.map((k) => (
+            <li
+              key={k.title}
+              className="rounded-xl border border-line bg-surface p-5"
+            >
+              <h3 className="font-semibold">{k.title}</h3>
+              <p className="mt-1 text-sm text-subtle">{k.body}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm text-subtle">
+          Not every bank offers every kind. Ask which ones fit your plan.
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-6">
+        <h2 className="mb-4 text-2xl font-bold">What banks usually look at</h2>
+        <ul className="grid gap-2 rounded-xl border border-line bg-surface p-5 text-sm sm:grid-cols-2">
+          {CHECKS.map((c) => (
+            <li key={c} className="flex gap-2">
+              <span aria-hidden="true" className="font-bold text-brand">
+                ✓
+              </span>
+              {c}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section

@@ -7,6 +7,7 @@ const NAV = [
   { href: "/search?vertical=property&purpose=rent", label: "Rent" },
   { href: "/search?vertical=property&type=commercial", label: "Commercial" },
   { href: "/search?vertical=car", label: "Cars" },
+  { href: "/home-loan", label: "Home loan" },
   { href: "/services", label: "Services" },
   { href: "/news", label: "Property guide" },
   { href: "/about#contact", label: "Contact" },
@@ -15,7 +16,6 @@ const NAV = [
 // The phone menu has room for the pages the desktop bar leaves out.
 const MOBILE_NAV = [
   ...NAV,
-  { href: "/home-loan", label: "Home loan calculator" },
   { href: "/valuation", label: "Price check" },
   { href: "/advertise", label: "Advertise" },
   { href: "/about", label: "About us" },
