@@ -56,13 +56,37 @@ class DemoListingSeeder extends Seeder
             ['honda', 'vezel', 2018, 'used', 'Honda Vezel hybrid 2018 in pearl white', 2900000, 61000, 'hybrid'],
             ['toyota', 'noah', 2015, 'used', 'Toyota Noah 2015, eight seats, ideal for families', 2350000, 98000, 'octane'],
             ['suzuki', 'swift', 2022, 'new', 'Suzuki Swift 2022, brand new, registration ready', 2150000, 0, 'petrol'],
+            // More car demos (sale only; invented sample text, placeholder prices).
+            ['toyota', 'allion', 2018, 'reconditioned', 'Toyota Allion 2018, pearl white, first owner in Bangladesh', 3150000, 38000, 'octane', 'dhaka-uttara'],
+            ['toyota', 'axio', 2016, 'used', 'Toyota Axio 2016 hybrid, low fuel cost', 1950000, 72000, 'hybrid', 'dhaka-mirpur'],
+            ['toyota', 'corolla', 2019, 'reconditioned', 'Toyota Corolla 2019 sedan with push start', 3400000, 29000, 'octane', 'dhaka-gulshan'],
+            ['toyota', 'aqua', 2017, 'used', 'Toyota Aqua 2017, compact hybrid for city driving', 1650000, 64000, 'hybrid', 'dhaka-dhanmondi'],
+            ['toyota', 'fielder', 2015, 'used', 'Toyota Fielder 2015 wagon, large boot, well kept', 1750000, 91000, 'octane', 'chattogram-agrabad'],
+            ['toyota', 'harrier', 2020, 'reconditioned', 'Toyota Harrier 2020 SUV, sunroof and leather seats', 7800000, 22000, 'octane', 'dhaka-banani'],
+            ['toyota', 'prado', 2016, 'used', 'Toyota Land Cruiser Prado 2016, diesel, seven seats', 9500000, 85000, 'diesel', 'dhaka-gulshan'],
+            ['toyota', 'hiace', 2014, 'used', 'Toyota Hiace 2014 microbus, 12 seats, good for business', 2600000, 140000, 'diesel', 'dhaka-tejgaon', 'manual'],
+            ['honda', 'civic', 2019, 'reconditioned', 'Honda Civic 2019 turbo, sporty and comfortable', 3900000, 31000, 'octane', 'dhaka-bashundhara-ra'],
+            ['honda', 'grace', 2017, 'used', 'Honda Grace 2017 hybrid sedan, single owner', 1850000, 58000, 'hybrid', 'dhaka-mohammadpur'],
+            ['honda', 'cr-v', 2018, 'reconditioned', 'Honda CR-V 2018, family SUV with all papers up to date', 4600000, 40000, 'octane', 'chattogram-khulshi'],
+            ['nissan', 'x-trail', 2017, 'used', 'Nissan X-Trail 2017 hybrid SUV, seven seats', 3300000, 67000, 'hybrid', 'dhaka-uttara'],
+            ['mitsubishi', 'pajero', 2015, 'used', 'Mitsubishi Pajero 2015, strong 4x4 for long trips', 4200000, 98000, 'diesel', 'sylhet-zindabazar'],
+            ['suzuki', 'wagon-r', 2020, 'used', 'Suzuki Wagon R 2020, easy to park, low running cost', 1150000, 35000, 'octane', 'dhaka-mirpur', 'manual'],
+            ['suzuki', 'alto', 2021, 'used', 'Suzuki Alto 2021, ideal first car', 950000, 26000, 'octane', 'gazipur-gazipur-sadar', 'manual'],
+            ['hyundai', 'tucson', 2021, 'used', 'Hyundai Tucson 2021, one owner, dealer serviced', 4800000, 30000, 'petrol', 'dhaka-gulshan'],
+            ['kia', 'sportage', 2019, 'used', 'Kia Sportage 2019, panoramic roof', 4100000, 47000, 'petrol', 'dhaka-banani'],
+            ['mg', 'zs', 2023, 'new', 'MG ZS 2023, brand new, warranty included', 3600000, 0, 'petrol', 'dhaka-tejgaon'],
+            ['bmw', '3-series', 2017, 'used', 'BMW 3 Series 2017 (320i), full service records', 5200000, 54000, 'octane', 'dhaka-gulshan'],
+            ['mercedes-benz', 'c-class', 2018, 'used', 'Mercedes-Benz C-Class 2018 (C200), black on beige', 6900000, 46000, 'octane', 'dhaka-baridhara'],
         ];
-        foreach ($cars as $i => [$make, $model, $year, $condition, $title, $price, $km, $fuel]) {
+        foreach ($cars as $i => $row) {
+            [$make, $model, $year, $condition, $title, $price, $km, $fuel] = $row;
+            $loc = $row[8] ?? 'dhaka-banani';
+            $gearbox = $row[9] ?? 'automatic';
             $m = CarMake::where('slug', $make)->firstOrFail();
-            $listing = $this->listing($seller, Listing::VERTICAL_CAR, 'sale', $title, $price, 'dhaka-banani', 100 + $i);
+            $listing = $this->listing($seller, Listing::VERTICAL_CAR, 'sale', $title, $price, $loc, 100 + $i);
             $listing->car()->updateOrCreate([], [
                 'car_make_id' => $m->id, 'car_model_id' => $m->models()->where('slug', $model)->value('id'),
-                'year' => $year, 'condition' => $condition, 'mileage_km' => $km, 'fuel' => $fuel, 'transmission' => 'automatic',
+                'year' => $year, 'condition' => $condition, 'mileage_km' => $km, 'fuel' => $fuel, 'transmission' => $gearbox,
             ]);
         }
     }
