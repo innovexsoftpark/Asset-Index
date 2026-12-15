@@ -12,9 +12,9 @@ class Lead extends Model
     public const ROLES = ['owner', 'agent', 'developer', 'dealer'];
 
     /** Shared by every kind of lead in the CRM. */
-    public const STATUSES = ['new', 'contacted', 'qualified', 'won', 'lost'];
+    public const STATUSES = ['new', 'contacted', 'qualified', 'visit', 'negotiation', 'won', 'lost'];
 
-    protected $fillable = ['source', 'name', 'phone', 'email', 'role', 'volume', 'message', 'status', 'notes', 'follow_up_at'];
+    protected $fillable = ['source', 'name', 'phone', 'email', 'role', 'volume', 'message', 'status', 'notes', 'follow_up_at', 'deal_value', 'assigned_to'];
 
     protected function casts(): array
     {

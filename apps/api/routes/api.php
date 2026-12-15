@@ -38,6 +38,9 @@ Route::prefix('v1')->group(function () {
 
         Route::prefix('admin/crm')->group(function () {
             Route::get('summary', [CrmController::class, 'summary']);
+            Route::get('pipeline', [CrmController::class, 'pipeline']);
+            Route::get('{kind}/{id}/activities', [CrmController::class, 'activities'])->whereNumber('id');
+            Route::post('{kind}/{id}/activities', [CrmController::class, 'storeActivity'])->whereNumber('id');
             Route::get('{kind}', [CrmController::class, 'index']);
             Route::patch('{kind}/{id}', [CrmController::class, 'update'])->whereNumber('id');
         });

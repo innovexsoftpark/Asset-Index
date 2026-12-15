@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { CrmPipeline } from "@/components/CrmPipeline";
 import { asErrors, sendJSON } from "@/lib/forms";
 import { sessionSnapshot, subscribeSession } from "@/lib/session";
 
@@ -14,7 +15,15 @@ const KINDS = [
 ] as const;
 type Kind = (typeof KINDS)[number][0];
 
-const STATUSES = ["new", "contacted", "qualified", "won", "lost"] as const;
+const STATUSES = [
+  "new",
+  "contacted",
+  "qualified",
+  "visit",
+  "negotiation",
+  "won",
+  "lost",
+] as const;
 
 interface Summary {
   kinds: Record<
@@ -93,6 +102,7 @@ export function CrmDashboard() {
   const [filter, setFilter] = useState<string>("");
   const [rows, setRows] = useState<Row[]>([]);
   const [error, setError] = useState("");
+  const [view, setView] = useState<"pipeline" | "list">("pipeline");
 
   const [version, setVersion] = useState(0);
   const reload = useCallback(() => setVersion((v) => v + 1), []);
@@ -147,86 +157,129 @@ export function CrmDashboard() {
   const funnel = summary?.kinds[kind];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-bold">Sales dashboard</h1>
-      {error && (
-        <p role="alert" className="mt-4 text-sm text-red-600">
-          {error}
-        </p>
-      )}
-
-      <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-        {cards.map(([label, value]) => (
-          <div
-            key={label}
-            className="rounded-xl border border-line bg-surface p-4"
-          >
-            <dt className="text-xs text-subtle">{label}</dt>
-            <dd className="mt-1 text-xl font-bold">{value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div
-        role="tablist"
-        aria-label="Lead type"
-        className="mt-8 flex flex-wrap gap-2"
-      >
-        {KINDS.map(([k, label]) => (
-          <button
-            key={k}
-            role="tab"
-            aria-selected={kind === k}
-            onClick={() => setKind(k)}
-            className={`rounded-full border px-4 py-2 text-sm font-medium ${
-              kind === k
-                ? "border-brand bg-brand text-on-brand"
-                : "border-line bg-surface"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {funnel && (
-        <p className="mt-4 text-sm text-subtle">
-          Pipeline:{" "}
-          {STATUSES.map((s) => `${s} ${funnel.by_status[s] ?? 0}`).join(" · ")}
-          {funnel.total > 0 &&
-            ` · conversion ${Math.round(((funnel.by_status.won ?? 0) / funnel.total) * 100)}%`}
-        </p>
-      )}
-
-      <label className="mt-4 flex items-center gap-2 text-sm">
-        Show
-        <select
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-          className="rounded-lg border border-line bg-surface px-2 py-1.5"
+    <div className="mx-auto max-w-[96rem] px-4 py-8">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Sales dashboard
+          </h1>
+          <p className="mt-1 text-sm text-subtle">
+            Every enquiry from the site, from first message to closed deal.
+          </p>
+        </div>
+        <div
+          role="tablist"
+          aria-label="View"
+          className="inline-flex rounded-lg border border-line bg-surface p-1"
         >
-          <option value="">All</option>
-          <option value="due">Follow-up due</option>
-          {STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
+          {(
+            [
+              ["pipeline", "Pipeline"],
+              ["list", "List and totals"],
+            ] as const
+          ).map(([v, label]) => (
+            <button
+              key={v}
+              role="tab"
+              aria-selected={view === v}
+              onClick={() => setView(v)}
+              className={`rounded-md px-3 py-1.5 text-sm font-medium ${
+                view === v ? "bg-brand text-on-brand" : "text-subtle"
+              }`}
+            >
+              {label}
+            </button>
           ))}
-        </select>
-      </label>
-
-      <div className="mt-4 space-y-3">
-        {rows.length === 0 && <p className="text-subtle">Nothing here yet.</p>}
-        {rows.map((r) => (
-          <LeadRow
-            key={`${kind}-${r.id}`}
-            row={r}
-            kind={kind}
-            token={token!}
-            onSaved={reload}
-          />
-        ))}
+        </div>
       </div>
+      {view === "pipeline" ? (
+        <CrmPipeline token={token!} />
+      ) : (
+        <>
+          {error && (
+            <p role="alert" className="mt-4 text-sm text-red-600">
+              {error}
+            </p>
+          )}
+
+          <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {cards.map(([label, value]) => (
+              <div
+                key={label}
+                className="rounded-xl border border-line bg-surface p-4"
+              >
+                <dt className="text-xs text-subtle">{label}</dt>
+                <dd className="mt-1 text-xl font-bold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div
+            role="tablist"
+            aria-label="Lead type"
+            className="mt-8 flex flex-wrap gap-2"
+          >
+            {KINDS.map(([k, label]) => (
+              <button
+                key={k}
+                role="tab"
+                aria-selected={kind === k}
+                onClick={() => setKind(k)}
+                className={`rounded-full border px-4 py-2 text-sm font-medium ${
+                  kind === k
+                    ? "border-brand bg-brand text-on-brand"
+                    : "border-line bg-surface"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {funnel && (
+            <p className="mt-4 text-sm text-subtle">
+              Pipeline:{" "}
+              {STATUSES.map((s) => `${s} ${funnel.by_status[s] ?? 0}`).join(
+                " · ",
+              )}
+              {funnel.total > 0 &&
+                ` · conversion ${Math.round(((funnel.by_status.won ?? 0) / funnel.total) * 100)}%`}
+            </p>
+          )}
+
+          <label className="mt-4 flex items-center gap-2 text-sm">
+            Show
+            <select
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              className="rounded-lg border border-line bg-surface px-2 py-1.5"
+            >
+              <option value="">All</option>
+              <option value="due">Follow-up due</option>
+              {STATUSES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <div className="mt-4 space-y-3">
+            {rows.length === 0 && (
+              <p className="text-subtle">Nothing here yet.</p>
+            )}
+            {rows.map((r) => (
+              <LeadRow
+                key={`${kind}-${r.id}`}
+                row={r}
+                kind={kind}
+                token={token!}
+                onSaved={reload}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

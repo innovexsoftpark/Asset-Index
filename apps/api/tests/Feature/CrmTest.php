@@ -80,4 +80,44 @@ class CrmTest extends TestCase
         $this->patchJson("/api/v1/admin/crm/leads/{$due->id}", ['status' => 'maybe'])->assertJsonValidationErrors('status');
         $this->getJson('/api/v1/admin/crm/unknown')->assertNotFound();
     }
+
+    public function test_admin_works_a_lead_through_the_pipeline(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'name' => 'Rafi']);
+        Sanctum::actingAs($admin);
+        $lead = Lead::create(['source' => 'advertise', 'name' => 'Karim', 'phone' => '01812345678',
+            'email' => 'k@example.com', 'message' => 'We have twenty flats in Mirpur to list each month']);
+        $cold = Lead::create(['source' => 'contact', 'name' => 'Old', 'phone' => '01812345679']);
+        $cold->forceFill(['created_at' => now()->subDays(30)])->save();
+
+        $board = $this->getJson('/api/v1/admin/crm/pipeline')->assertOk();
+        $board->assertJsonPath('cards.0.id', $lead->id)       // hottest first
+            ->assertJsonPath('cards.0.score', 50)                // 10 email + 10 message + 15 advertise + 15 new
+            ->assertJsonPath('cards.1.score', 0)
+            ->assertJsonPath('stages.0.key', 'new')
+            ->assertJsonPath('stages.0.count', 2)
+            ->assertJsonPath('team.0.name', 'Rafi');
+
+        // Move stage, set value and owner: both changes are logged.
+        $this->patchJson("/api/v1/admin/crm/leads/{$lead->id}", [
+            'status' => 'negotiation', 'deal_value' => 250000, 'assigned_to' => $admin->id,
+        ])->assertOk()->assertJsonPath('deal_value', 250000);
+
+        $this->postJson("/api/v1/admin/crm/leads/{$lead->id}/activities", ['type' => 'call', 'body' => 'Agreed a 3 month package'])
+            ->assertCreated()->assertJsonPath('user.name', 'Rafi');
+        $this->postJson("/api/v1/admin/crm/leads/{$lead->id}/activities", ['type' => 'stage', 'body' => 'x'])
+            ->assertJsonValidationErrors('type');
+
+        $this->getJson("/api/v1/admin/crm/leads/{$lead->id}/activities")->assertOk()->assertJsonCount(3)
+            ->assertJsonPath('0.type', 'call');
+
+        $board = $this->getJson('/api/v1/admin/crm/pipeline')->assertOk();
+        $negotiation = collect($board->json('stages'))->firstWhere('key', 'negotiation');
+        $this->assertSame(['key' => 'negotiation', 'count' => 1, 'value' => 250000], $negotiation);
+
+        // Only admins can own a lead.
+        $seller = User::factory()->create(['role' => 'seller']);
+        $this->patchJson("/api/v1/admin/crm/leads/{$lead->id}", ['assigned_to' => $seller->id])
+            ->assertJsonValidationErrors('assigned_to');
+    }
 }

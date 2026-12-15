@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Inquiry extends Model
 {
-    protected $fillable = ['listing_id', 'user_id', 'name', 'phone', 'email', 'message', 'preferred_visit_at', 'status', 'notes', 'follow_up_at'];
+    protected $fillable = ['listing_id', 'user_id', 'name', 'phone', 'email', 'message', 'preferred_visit_at', 'status', 'notes', 'follow_up_at', 'deal_value', 'assigned_to'];
 
     protected function casts(): array
     {
