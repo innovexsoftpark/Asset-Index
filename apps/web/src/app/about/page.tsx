@@ -65,6 +65,19 @@ const TOOLS = [
 export default function AboutPage() {
   return (
     <>
+      {/* Owner's banner, shown whole (not cropped) because it carries its own text. */}
+      <div className="w-full bg-surface">
+        <Image
+          src="/about/banner.jpg"
+          alt="Find your dream asset: a modern house, two cars and a plot of land marked out on green fields"
+          width={5158}
+          height={832}
+          priority
+          sizes="100vw"
+          className="h-auto w-full"
+        />
+      </div>
+
       <section className="bg-brand/10">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-14 sm:py-20">
           <span className="text-xs font-semibold uppercase tracking-wide text-brand">
