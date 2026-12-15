@@ -12,8 +12,12 @@ const PAGES: [string, number][] = [
   ["/home-loan", 0.6],
   ["/news", 0.6],
   ["/advertise", 0.5],
+  ["/services", 0.5],
   ["/about", 0.5],
   ["/privacy", 0.2],
+  ["/terms", 0.2],
+  ["/cookies", 0.2],
+  ["/disclaimer", 0.2],
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

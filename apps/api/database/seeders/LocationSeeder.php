@@ -12,7 +12,7 @@ class LocationSeeder extends Seeder
     // division => [district => [areas]]
     private const TREE = [
         'Dhaka' => [
-            'Dhaka' => ['Gulshan', 'Banani', 'Baridhara', 'Dhanmondi', 'Mohammadpur', 'Mirpur', 'Uttara', 'Bashundhara R/A', 'Badda', 'Rampura', 'Motijheel', 'Tejgaon', 'Khilgaon', 'Lalmatia', 'Malibagh', 'Mohakhali', 'Banasree', 'Aftab Nagar', 'Shyamoli', 'Keraniganj', 'Savar'],
+            'Dhaka' => ['Gulshan', 'Banani', 'Baridhara', 'Dhanmondi', 'Mohammadpur', 'Mirpur', 'Uttara', 'Bashundhara R/A', 'Badda', 'Rampura', 'Motijheel', 'Tejgaon', 'Khilgaon', 'Lalmatia', 'Malibagh', 'Mohakhali', 'Banasree', 'Aftab Nagar', 'Shyamoli', 'Keraniganj', 'Savar', 'Jalshiri Abashon', 'Sunvalley Abashon', 'Green Model Town', 'Bashundhara Riverview'],
             'Gazipur' => ['Tongi', 'Gazipur Sadar', 'Kaliakair'],
             'Narayanganj' => ['Narayanganj Sadar', 'Fatullah', 'Rupganj', 'Purbachal'],
             'Narsingdi' => [], 'Tangail' => [], 'Faridpur' => [], 'Manikganj' => [], 'Munshiganj' => [],

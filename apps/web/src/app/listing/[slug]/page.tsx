@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { ListingContactForm } from "@/components/ListingContactForm";
+import { ShareListing } from "@/components/ShareListing";
 import { formatBDT, getListing, type Listing } from "@/lib/api";
 import { SITE_URL } from "@/lib/site";
+
+/** Short reference buyers can quote on the phone, e.g. "AI-000123". */
+function listingRef(id: number) {
+  return `AI-${String(id).padStart(6, "0")}`;
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,7 +51,11 @@ export default async function ListingPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-8">
-      <p className="text-sm text-subtle">{listing.location?.name}</p>
+      <p className="text-sm text-subtle">
+        {listing.location?.name}
+        {listing.location && " · "}
+        Ref {listingRef(listing.id)}
+      </p>
       <h1 className="mt-1 text-2xl font-bold">{listing.title}</h1>
       <p className="mt-2 text-2xl font-bold text-brand">
         {formatBDT(listing.price)}
@@ -58,6 +68,12 @@ export default async function ListingPage({ params }: Props) {
           </span>
         )}
       </p>
+      <div className="mt-4">
+        <ShareListing
+          url={`${SITE_URL}/listing/${listing.slug}`}
+          title={listing.title}
+        />
+      </div>
       <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {facts.map(([k, v]) => (
           <div key={k} className="rounded-lg border border-line bg-surface p-3">

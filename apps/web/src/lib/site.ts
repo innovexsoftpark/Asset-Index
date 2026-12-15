@@ -16,6 +16,7 @@ export const ORG = {
     "https://www.facebook.com/assetindexbd",
     "https://www.linkedin.com/in/asset-index-6a4148453/",
     "https://www.youtube.com/@assetindex-g6r",
+    "https://www.tiktok.com/@assetindex0",
   ],
 };
 

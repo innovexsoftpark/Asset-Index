@@ -26,8 +26,8 @@ export function NewsletterForm() {
 
   return (
     <div>
-      <h2 className="text-xs font-semibold tracking-[0.12em] text-white uppercase">
-        Newsletter
+      <h2 className="text-sm font-semibold text-white">
+        Get new listings by email
       </h2>
       <p className="mt-3 text-sm">
         New listings, price guides and buying tips, about twice a month.
@@ -53,7 +53,7 @@ export function NewsletterForm() {
           <button
             type="submit"
             disabled={state === "busy"}
-            className="rounded-lg bg-[#237a18] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2c9420] disabled:opacity-60"
+            className="rounded-lg bg-[#2c9420] px-4 py-2 text-sm font-semibold text-white hover:bg-[#33a825] disabled:opacity-60"
           >
             Subscribe
           </button>
