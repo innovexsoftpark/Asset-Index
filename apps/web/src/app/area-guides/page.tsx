@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AREA_GUIDES } from "@/lib/areaGuides";
+import { AREA_GUIDES, COMING_SOON } from "@/lib/areaGuides";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/area-guides" },
@@ -38,9 +38,10 @@ export default function AreaGuidesPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 rounded-xl border border-dashed border-line p-6 text-sm text-subtle">
-          More areas are on the way.
-        </p>
+        <div className="mt-8 rounded-xl border border-dashed border-line p-6 text-sm text-subtle">
+          <h2 className="font-semibold text-foreground">Coming soon</h2>
+          <p className="mt-1">{COMING_SOON.join(", ")}.</p>
+        </div>
       </section>
     </>
   );

@@ -29,7 +29,7 @@ const TOC = [
   { id: "healthcare", label: "Hospitals and healthcare" },
   { id: "daily-life", label: "Daily life" },
   { id: "properties", label: "Properties here" },
-];
+] as const;
 
 function PlaceList({ places, area }: { places: Place[]; area: string }) {
   return (
@@ -76,13 +76,23 @@ export default async function AreaGuidePage({ params }: Props) {
   const g = getAreaGuide((await params).slug);
   if (!g) notFound();
 
+  // Match listings by location when we have one, otherwise by the area's name.
+  const where: Record<string, string> = g.locationSlug
+    ? { location: g.locationSlug }
+    : { q: g.name };
   const [sale, rent, cars] = await Promise.all([
-    searchListings({ vertical: "property", purpose: "sale", location: g.locationSlug }),
-    searchListings({ vertical: "property", purpose: "rent", location: g.locationSlug }),
-    searchListings({ vertical: "car", location: g.locationSlug }),
+    searchListings({ vertical: "property", purpose: "sale", ...where }),
+    searchListings({ vertical: "property", purpose: "rent", ...where }),
+    searchListings({ vertical: "car", ...where }),
   ]);
   const listings = [...(sale?.data ?? []), ...(rent?.data ?? [])].slice(0, 6);
-  const areaSearch = `/search?vertical=property&location=${g.locationSlug}`;
+  const areaSearch = `/search?${new URLSearchParams({ vertical: "property", ...where })}`;
+  const empty: Record<string, boolean> = {
+    schools: g.schools.length === 0,
+    universities: g.universities.length === 0,
+    healthcare: g.healthcare.length === 0,
+  };
+  const toc = TOC.filter((t) => !empty[t.id]);
 
   return (
     <>
@@ -132,7 +142,7 @@ export default async function AreaGuidePage({ params }: Props) {
           <nav aria-label="In this guide" className="rounded-xl border border-line p-4">
             <h2 className="text-sm font-semibold">In this guide</h2>
             <ul className="mt-3 space-y-2 text-sm">
-              {TOC.map((t) => (
+              {toc.map((t) => (
                 <li key={t.id}>
                   <a href={`#${t.id}`} className="text-subtle hover:text-brand">
                     {t.label}
@@ -156,6 +166,7 @@ export default async function AreaGuidePage({ params }: Props) {
             </div>
           </section>
 
+          {g.schools.length > 0 && (
           <section>
             <SectionHeading id="schools">Schools</SectionHeading>
             <p className="mt-2 text-subtle">
@@ -164,16 +175,20 @@ export default async function AreaGuidePage({ params }: Props) {
             </p>
             <PlaceList places={g.schools} area={g.name} />
           </section>
+          )}
 
+          {g.universities.length > 0 && (
           <section>
             <SectionHeading id="universities">Universities</SectionHeading>
             <p className="mt-2 text-subtle">
-              Several private universities are inside the area or a short ride
-              away, which keeps demand for rented flats steady.
+              {g.universitiesIntro ??
+                `Universities and colleges in and around ${g.name}.`}
             </p>
             <PlaceList places={g.universities} area={g.name} />
           </section>
+          )}
 
+          {g.healthcare.length > 0 && (
           <section>
             <SectionHeading id="healthcare">Hospitals and healthcare</SectionHeading>
             <p className="mt-2 text-subtle">
@@ -181,6 +196,7 @@ export default async function AreaGuidePage({ params }: Props) {
             </p>
             <PlaceList places={g.healthcare} area={g.name} />
           </section>
+          )}
 
           <section>
             <SectionHeading id="daily-life">Daily life</SectionHeading>

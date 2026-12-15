@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { FOOTER_GUIDES, getAreaGuide } from "@/lib/areaGuides";
 
 // Footer link columns. Every link points at a page that exists today.
 const COLUMNS = [
@@ -45,7 +46,10 @@ const COLUMNS = [
   {
     title: "Area guides",
     links: [
-      { href: "/area-guides/bashundhara", label: "Bashundhara" },
+      ...FOOTER_GUIDES.map((slug) => ({
+        href: `/area-guides/${slug}`,
+        label: getAreaGuide(slug)?.name ?? slug,
+      })),
       { href: "/area-guides", label: "All area guides" },
     ],
   },
