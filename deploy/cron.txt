@@ -1,0 +1,3 @@
+# Laravel scheduler (starts scheduled SMS campaigns). Runs every minute as www-data.
+# Installed by setup-server.sh into /etc/cron.d/assetindex
+* * * * * www-data cd /var/www/assetindex/apps/api && /usr/bin/php artisan schedule:run >> /dev/null 2>&1
