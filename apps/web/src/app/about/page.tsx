@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/ContactForm";
+import Image from "next/image";
 import Link from "next/link";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -43,6 +44,24 @@ const PROMISES = [
   },
 ];
 
+const TOOLS = [
+  {
+    href: "/news",
+    title: "Property guide",
+    body: "Plain-language guides on land papers, renting a flat, land units and buying a used car.",
+  },
+  {
+    href: "/home-loan",
+    title: "Home loan",
+    body: "Work out your monthly instalment, see which banks offer home loans and ask us for a free call.",
+  },
+  {
+    href: "/valuation",
+    title: "Price check",
+    body: "Get a rough idea of what a flat or plot is worth before you make or accept an offer.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -62,9 +81,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-2">
-        <div>
-          <h2 className="text-xl font-semibold">Why we started</h2>
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:grid-cols-2 md:gap-12">
+        <div className="min-w-0">
+          <h2 className="text-2xl font-bold">Why Asset Index?</h2>
           <div className="mt-3 flex flex-col gap-3 text-subtle">
             <p>
               Looking for a place to live or a plot to buy usually means
@@ -80,26 +99,25 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <div>
-          <h2 className="text-xl font-semibold">What we promise</h2>
-          <ul className="mt-3 flex flex-col gap-3">
-            {PROMISES.map((p) => (
-              <li
-                key={p.title}
-                className="rounded-xl border border-line bg-surface p-4"
-              >
-                <h3 className="font-semibold">{p.title}</h3>
-                <p className="mt-1 text-sm text-subtle">{p.body}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+          <Image
+            src="/about/dhaka.jpg"
+            alt="Aerial view of Dhaka along Hatirjheel lake"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover object-[50%_35%]"
+          />
         </div>
       </section>
 
       <section className="border-y border-line bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="mb-6 text-xl font-semibold">Why Asset Index?</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <h2 className="text-2xl font-bold">What you can do here</h2>
+          <p className="mt-2 max-w-2xl text-subtle">
+            Search, compare and contact the seller in one place. Every new
+            listing is checked by our team before it goes live.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {OFFER.map((o) => (
               <div
                 key={o.title}
@@ -110,7 +128,73 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+          <h3 className="mt-10 text-lg font-semibold">
+            Tools to help you decide
+          </h3>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {TOOLS.map((t) => (
+              <Link
+                key={t.href}
+                href={t.href}
+                className="group rounded-xl border border-line bg-background p-5 hover:border-brand"
+              >
+                <span className="font-semibold group-hover:text-brand">
+                  {t.title} <span aria-hidden="true">→</span>
+                </span>
+                <p className="mt-2 text-sm text-subtle">{t.body}</p>
+              </Link>
+            ))}
+          </div>
         </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:grid-cols-2 md:gap-12">
+        <div className="relative order-last aspect-[16/10] overflow-hidden rounded-2xl md:order-first">
+          <Image
+            src="/about/living-room.jpg"
+            alt="A bright, furnished living room"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="min-w-0">
+          <h2 className="text-2xl font-bold">About your search</h2>
+          <div className="mt-3 flex flex-col gap-3 text-subtle">
+            <p>
+              Choose what you want (to buy, to rent, or a car), then narrow it
+              down by area, type, budget and size. Each listing shows the price and
+              the size in the unit people use locally: sqft, katha or
+              decimal.
+            </p>
+            <p>
+              When something fits, message the owner or agent, or book a visit,
+              straight from the listing. Not sure where to start, or selling
+              yourself? Call or message us and we will help.
+            </p>
+          </div>
+          <Link
+            href="/search?vertical=property&purpose=sale"
+            className="mt-5 inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand"
+          >
+            View all properties
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-2">
+        <h2 className="text-2xl font-bold">What we promise</h2>
+        <ul className="mt-4 grid gap-4 md:grid-cols-3">
+          {PROMISES.map((p) => (
+            <li
+              key={p.title}
+              className="rounded-xl border border-line bg-surface p-5"
+            >
+              <h3 className="font-semibold">{p.title}</h3>
+              <p className="mt-1 text-sm text-subtle">{p.body}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-8 px-4 pt-12 md:grid-cols-2">

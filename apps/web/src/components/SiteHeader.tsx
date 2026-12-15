@@ -10,6 +10,7 @@ const NAV = [
   { href: "/home-loan", label: "Home loan" },
   { href: "/services", label: "Services" },
   { href: "/news", label: "Property guide" },
+  { href: "/about", label: "About us" },
   { href: "/about#contact", label: "Contact" },
 ];
 
@@ -18,7 +19,6 @@ const MOBILE_NAV = [
   ...NAV,
   { href: "/valuation", label: "Price check" },
   { href: "/advertise", label: "Advertise" },
-  { href: "/about", label: "About us" },
   { href: "/login", label: "Sign in" },
   { href: "/register", label: "Register" },
 ];
@@ -38,7 +38,7 @@ export function SiteHeader() {
           />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-6 text-[15px] xl:gap-8 font-medium">
+          <ul className="flex items-center gap-4 text-sm font-medium xl:gap-7 xl:text-[15px]">
             {NAV.map((l) => (
               <li key={l.href}>
                 <Link
