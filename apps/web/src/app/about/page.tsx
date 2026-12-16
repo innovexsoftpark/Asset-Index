@@ -247,6 +247,12 @@ export default function AboutPage() {
             >
               01971-871496
             </a>
+            <a
+              href="tel:+8809697729498"
+              className="mt-1 font-semibold text-brand"
+            >
+              09697-729498
+            </a>
           </div>
           <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
             <span className="text-xs font-medium uppercase tracking-wide text-subtle">

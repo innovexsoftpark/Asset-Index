@@ -11,6 +11,18 @@ export const ORG = {
   logo: `${SITE_URL}/logo-stacked.png`,
   email: "info.assetindex@gmail.com",
   telephone: "+8801971871496",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: "+8801971871496",
+      contactType: "customer service",
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: "+8809697729498",
+      contactType: "customer service",
+    },
+  ],
   address: { "@type": "PostalAddress", addressCountry: "BD" },
   sameAs: [
     "https://www.facebook.com/assetindexbd",
