@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AdvertiseForm } from "@/components/AdvertiseForm";
+import { OfficeAddress } from "@/components/OfficeAddress";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/advertise" },
@@ -461,6 +462,10 @@ export default function AdvertisePage() {
               >
                 01977-179498
               </a>
+            </div>
+            <div className="rounded-xl bg-surface p-4 sm:col-span-3">
+              <p className="text-subtle">Office</p>
+              <p className="font-semibold"><OfficeAddress /></p>
             </div>
           </div>
         </div>
