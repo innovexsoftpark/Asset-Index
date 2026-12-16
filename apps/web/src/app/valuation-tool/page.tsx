@@ -353,6 +353,10 @@ function Result({ valuation: v }: { valuation: Valuation | null }) {
             <a href="tel:+8801971871496" className="font-medium text-brand">
               01971-871496
             </a>{" "}
+            or{" "}
+            <a href="tel:+8809697729498" className="font-medium text-brand">
+              09697-729498
+            </a>{" "}
             and we will help you think it through.
           </p>
         </div>

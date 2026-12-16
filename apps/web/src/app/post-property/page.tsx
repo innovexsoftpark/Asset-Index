@@ -57,6 +57,10 @@ export default async function PostPropertyPage() {
             Need help posting? Call{" "}
             <a href="tel:+8801971871496" className="font-semibold text-brand">
               01971-871496
+            </a>{" "}
+            or{" "}
+            <a href="tel:+8809697729498" className="font-semibold text-brand">
+              09697-729498
             </a>
             .
           </p>

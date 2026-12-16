@@ -96,7 +96,7 @@ export default function TermsPage() {
         >
           info.assetindex@gmail.com
         </a>{" "}
-        or 01971-871496.
+        or 01971-871496 / 09697-729498.
       </p>
     </article>
   );

@@ -26,7 +26,7 @@ export default function PrivacyPage() {
         >
           info.assetindex@gmail.com
         </a>{" "}
-        or call 01971-871496.
+        or call 01971-871496 / 09697-729498.
       </p>
 
       <h2 className="mt-8 text-xl font-semibold">What we collect and why</h2>

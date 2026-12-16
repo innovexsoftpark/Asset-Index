@@ -202,6 +202,7 @@ const GUIDES: Guide[] = [
 ];
 
 const PHONE = "01971-871496";
+const PHONE_2 = "09697-729498";
 const WHATSAPP = "https://wa.me/8801977179498";
 
 export default function PropertyGuidePage() {
@@ -345,6 +346,12 @@ export default function PropertyGuidePage() {
               className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand hover:opacity-90"
             >
               Call {PHONE}
+            </a>
+            <a
+              href="tel:+8809697729498"
+              className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand hover:opacity-90"
+            >
+              Call {PHONE_2}
             </a>
             <a
               href={WHATSAPP}

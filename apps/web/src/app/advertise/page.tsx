@@ -448,9 +448,15 @@ export default function AdvertisePage() {
               <p className="text-subtle">Phone</p>
               <a
                 href="tel:+8801971871496"
-                className="font-semibold hover:text-brand"
+                className="block font-semibold hover:text-brand"
               >
                 01971-871496
+              </a>
+              <a
+                href="tel:+8809697729498"
+                className="block font-semibold hover:text-brand"
+              >
+                09697-729498
               </a>
             </div>
             <div className="rounded-xl bg-surface p-4">

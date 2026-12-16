@@ -182,6 +182,18 @@ export function SiteFooter() {
                 <LineIcon d={ICON.phone} />
                 <span>
                   <a
+                    href="tel:+8809697729498"
+                    className="font-medium text-white hover:text-[#7fd65f]"
+                  >
+                    +880 9697-729498
+                  </a>
+                  <span className="block text-xs text-[#7d8a82]">Call us</span>
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <LineIcon d={ICON.phone} />
+                <span>
+                  <a
                     href="https://wa.me/8801977179498"
                     target="_blank"
                     rel="noopener noreferrer"
